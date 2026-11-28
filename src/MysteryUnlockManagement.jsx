@@ -9,7 +9,7 @@ const REWARD_TYPES = [
   ["extra_game", "Extra game"],
   ["homework_extension", "Homework extension"],
   ["holiday_pass", "Holiday / class pass"],
-  ["surprise", "Mystery surprise"],
+  ["surprise", "Mystery surprise"], 
   ["other", "Other"],
 ];
 
