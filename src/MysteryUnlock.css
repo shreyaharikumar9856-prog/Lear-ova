@@ -15,7 +15,7 @@
 .mystery-current-league>div:nth-child(2){display:flex;flex-direction:column;gap:2px}
 .mystery-current-league small{color:#796c85;font-size:10px;font-weight:900;letter-spacing:.7px}
 .mystery-current-league strong{font-size:21px}
-.mystery-current-league p{margin:0;color:#75677f;font-size:12px}
+.mystery-current-league p{margin:0;color:#75677f;font-size:12px} 
 .mystery-league-progress{flex:1;max-width:260px;margin-left:auto}
 .mystery-league-progress>div,.mystery-lock-progress{height:8px;overflow:hidden;border-radius:20px;background:#eee5f4}
 .mystery-league-progress>div span,.mystery-lock-progress span{display:block;height:100%;border-radius:inherit;background:#ad73c9}
