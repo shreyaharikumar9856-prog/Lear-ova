@@ -4,13 +4,13 @@ import Auth from "./Auth";
 import TeacherDashboard from "./TeacherDashboard";
 import StudentHomework from "./StudentHomework";
 import StudentGamification from "./StudentGamification";
-import StudentTimetable from "./StudentTimetable"; 
+import StudentTimetable from "./StudentTimetable";
 import StudentSubjects from "./StudentSubjects";
 import StudentAnnouncements from "./StudentAnnouncements";
 import StudentTests from "./StudentTests";
 import StudentLeaderboard from "./StudentLeaderboard";
 import MysteryUnlock from "./MysteryUnlock";
-import "./App.css"; 
+import "./App.css";
 
 function formatScheduleTime(value) {
   if (!value) return "Time TBA";
