@@ -9,6 +9,7 @@ import StudentSubjects from "./StudentSubjects";
 import StudentAnnouncements from "./StudentAnnouncements";
 import StudentTests from "./StudentTests";
 import StudentLeaderboard from "./StudentLeaderboard";
+import MysteryUnlock from "./MysteryUnlock";
 import "./App.css";
 
 function formatScheduleTime(value) {
@@ -547,6 +548,7 @@ function App() {
     { icon: "📝", name: "Homework" },
     { icon: "📢", name: "Announcements" },
     { icon: "🏆", name: "Achievements" },
+    { icon: "🎁", name: "Mystery Rewards" },
     { icon: "🥇", name: "Leaderboard" },
     { icon: "🎮", name: "Fun Zone" },
     { icon: "💌", name: "Messages" },
@@ -961,6 +963,8 @@ function App() {
           <StudentTests />
         ) : activeTab === "Achievements" ? (
           <StudentGamification />
+        ) : activeTab === "Mystery Rewards" ? (
+          <MysteryUnlock user={user} />
         ) : activeTab === "Leaderboard" ? (
           <StudentLeaderboard />
         ) : activeTab === "Announcements" ? (
