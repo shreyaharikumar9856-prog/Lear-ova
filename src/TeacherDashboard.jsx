@@ -13,6 +13,7 @@ import TeacherSubjectManagement from "./TeacherSubjectManagement";
 import SubjectNotesManagement from "./SubjectNotesManagement";
 import TestMaker from "./TestMaker";
 import TeacherTestSubmissions from "./TeacherTestSubmissions";
+import MysteryUnlockManagement from "./MysteryUnlockManagement";
 import "./TeacherDashboard.css";
 
 function getLocalDate() {
@@ -98,6 +99,7 @@ const teacherMenu = [
   { id: "Announcements", icon: "📢", label: "Announcements" },
   { id: "Coin Management", icon: "🪙", label: "Coin Management" },
   { id: "League Management", icon: "🏆", label: "League Management" },
+  { id: "Mystery Unlock", icon: "🎁", label: "Mystery Unlock" },
   { id: "Subject Management", icon: "📚", label: "Subject Management" },
   { id: "Subject Notes", icon: "📖", label: "Subject Notes" },
   { id: "Test Maker", icon: "📝", label: "Test Maker" },
@@ -118,6 +120,7 @@ const sectionDescriptions = {
   Announcements: "Share updates with all students or selected learners.",
   "Coin Management": "Manage student coins and rewards.",
   "League Management": "Manage monthly student leagues.",
+  "Mystery Unlock": "Manage league-specific surprises and monitor student spins.",
   "Subject Management": "Assign subjects to individual students.",
   "Subject Notes": "Upload and manage subject-wise learning materials.",
   "Test Maker": "Create customised tests and examinations for your students.",
@@ -948,6 +951,8 @@ function TeacherDashboard({ onLogout }) {
         return <CoinManagement />;
       case "League Management":
         return <LeagueManagement />;
+      case "Mystery Unlock":
+        return <MysteryUnlockManagement />;
       case "Subject Management":
         return <TeacherSubjectManagement />;
       case "Subject Notes":
