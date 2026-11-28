@@ -6,3 +6,27 @@
 .mystery-rewards-info,.mystery-history{margin-top:24px;padding:21px;border:1px solid #eee3f5;border-radius:17px;background:#fffcff}.mystery-rewards-info h3,.mystery-history h3{margin:0 0 15px;color:#603d7a;font-size:20px}.mystery-reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mystery-reward-grid>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 9px;border:1px solid #eee3f5;border-radius:14px;background:#fff;text-align:center}.mystery-reward-grid span{font-size:27px}.mystery-reward-grid strong{color:#603d7a;font-size:13px}.mystery-reward-grid small{color:#796c85;font-size:11px}.mystery-history>p{color:#796c85}.mystery-history-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee3f5}.mystery-history-row:last-child{border-bottom:0}.mystery-history-row>span{font-size:25px}.mystery-history-row>div{display:flex;flex:1;flex-direction:column;gap:3px}.mystery-history-row strong{color:#603d7a}.mystery-history-row small{color:#796c85}.mystery-history-row>b{color:#38865a;font-size:12px}
 @media(max-width:700px){.mystery-unlock{padding:16px}.mystery-header{align-items:flex-start;flex-direction:column}.mystery-main-card{grid-template-columns:1fr;padding:16px;gap:5px}.mystery-wheel{width:min(72vw,290px)}.mystery-wheel-area{padding:20px 10px}.mystery-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mystery-rewards-info,.mystery-history{padding:15px}}
 @media(prefers-reduced-motion:reduce){.mystery-wheel{transition:none}}
+/* Dynamic league prize wheel labels and segment separators */
+.mystery-wheel::after{background:repeating-conic-gradient(from 0deg,transparent 0deg calc(var(--mystery-segment,60deg) - 1.5deg),rgba(255,255,255,.92) calc(var(--mystery-segment,60deg) - 1.5deg) var(--mystery-segment,60deg))}
+.mystery-wheel{--mystery-segment:60deg}
+.wheel-label{top:50%;left:50%;display:block;line-height:1}
+.mystery-current-league{display:flex;align-items:center;gap:14px;margin:18px 0;padding:16px 18px;border:1px solid #e9def1;border-radius:16px;background:#fffcff}
+.mystery-current-league>span{font-size:42px}
+.mystery-current-league>div:nth-child(2){display:flex;flex-direction:column;gap:2px}
+.mystery-current-league small{color:#796c85;font-size:10px;font-weight:900;letter-spacing:.7px}
+.mystery-current-league strong{font-size:21px}
+.mystery-current-league p{margin:0;color:#75677f;font-size:12px}
+.mystery-league-progress{flex:1;max-width:260px;margin-left:auto}
+.mystery-league-progress>div,.mystery-lock-progress{height:8px;overflow:hidden;border-radius:20px;background:#eee5f4}
+.mystery-league-progress>div span,.mystery-lock-progress span{display:block;height:100%;border-radius:inherit;background:#ad73c9}
+.mystery-league-progress small{display:block;margin-top:6px;text-align:right}
+.mystery-locked-card{padding:34px 20px;border:1px solid #eadff2;border-radius:20px;background:linear-gradient(135deg,#fbf3ff,#f1ecff);text-align:center}
+.mystery-locked-card>span{font-size:48px}
+.mystery-locked-card h3{margin:12px 0 6px;color:#603d7a;font-size:23px}
+.mystery-locked-card p{color:#75677f;line-height:1.6}
+.mystery-lock-progress{max-width:360px;margin:18px auto 0}
+.mystery-history-status{padding:5px 8px;border-radius:20px;background:#fff5dc;color:#946a19;font-size:10px;text-transform:capitalize;white-space:nowrap}
+.mystery-history-status.approved,.mystery-history-status.delivered{background:#eaf8ee;color:#347447}
+.mystery-history-status.rejected{background:#fff0f0;color:#a13f46}
+.mystery-history-status.not_required{background:#f0effa;color:#6658c7}
+@media(max-width:700px){.mystery-current-league{flex-wrap:wrap}.mystery-league-progress{flex-basis:100%;max-width:none;margin-left:0}.mystery-league-progress small{text-align:left}}
