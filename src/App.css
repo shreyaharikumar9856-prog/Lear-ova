@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
 :root{font-family:"DM Sans",sans-serif;color:#49445b;background:#fbf9ff;font-synthesis:none;text-rendering:optimizeLegibility}
-*{box-sizing:border-box}body{margin:0;min-width:320px;background:#fbf9ff}button{font:inherit;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:#fbf9ff}button{font:inherit;cursor:pointer} 
 .app{min-height:100vh;display:flex;background:#fbf9ff}
 .sidebar{width:258px;flex:0 0 258px;min-height:100vh;padding:28px 18px 22px;background:#fff;border-right:1px solid #f0edf6;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:12px;padding:0 10px 27px}.brand-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:#fff0f5;font-size:25px}.brand h2{margin:0;font:900 22px Nunito,sans-serif;color:#63527f;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:#a39ab3;font-size:11px;letter-spacing:.5px}
