@@ -4,7 +4,7 @@ import Auth from "./Auth";
 import TeacherDashboard from "./TeacherDashboard";
 import StudentHomework from "./StudentHomework";
 import StudentGamification from "./StudentGamification";
-import StudentTimetable from "./StudentTimetable";
+import StudentTimetable from "./StudentTimetable"; 
 import StudentSubjects from "./StudentSubjects";
 import StudentAnnouncements from "./StudentAnnouncements";
 import StudentTests from "./StudentTests";
