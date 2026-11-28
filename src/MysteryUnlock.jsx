@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "./supabaseClient";
 import "./MysteryUnlock.css";
-
+ 
 const getUtcWeekStart = () => {
   const now = new Date();
   const day = now.getUTCDay();
