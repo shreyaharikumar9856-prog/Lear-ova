@@ -10,7 +10,7 @@ import StudentAnnouncements from "./StudentAnnouncements";
 import StudentTests from "./StudentTests";
 import StudentLeaderboard from "./StudentLeaderboard";
 import MysteryUnlock from "./MysteryUnlock";
-import "./App.css";
+import "./App.css"; 
 
 function formatScheduleTime(value) {
   if (!value) return "Time TBA";
