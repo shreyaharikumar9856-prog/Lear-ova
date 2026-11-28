@@ -30,12 +30,14 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
   const dirtyAnswersRef = useRef(new Set());
 
   const uploadPromisesRef = useRef({});
-
   const submitStartedRef = useRef(false);
 
   const currentQuestion = questions[currentIndex];
 
+  // Student answer images and teacher question images use separate buckets.
   const BUCKET_NAME = "test-materials";
+  const QUESTION_IMAGE_BUCKET = "test-uploads";
+
   const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
   // ==========================================
@@ -86,7 +88,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
           )
         );
     }
-  } 
+  }
 
   function getAnsweredCount() {
     return questions.filter((question) =>
@@ -103,10 +105,23 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
     ).padStart(2, "0")}`;
   }
 
+  // Student-uploaded answer image preview.
   async function getImagePreviewUrl(path) {
     const { data, error: urlError } =
       await supabase.storage
         .from(BUCKET_NAME)
+        .createSignedUrl(path, 60 * 60);
+
+    if (urlError) throw urlError;
+
+    return data.signedUrl;
+  }
+
+  // Teacher-uploaded question image preview.
+  async function getQuestionImagePreviewUrl(path) {
+    const { data, error: urlError } =
+      await supabase.storage
+        .from(QUESTION_IMAGE_BUCKET)
         .createSignedUrl(path, 60 * 60);
 
     if (urlError) throw urlError;
@@ -123,7 +138,6 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
       for (const path of paths) {
         try {
           const url = await getImagePreviewUrl(path);
-
           previews[path] = url;
         } catch (err) {
           console.error("Could not load image preview:", err);
@@ -144,14 +158,17 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
       if (!imagePath) continue;
 
       try {
-        const url = await getImagePreviewUrl(imagePath);
+        const url = await getQuestionImagePreviewUrl(imagePath);
         previews[question.id] = url;
       } catch (err) {
-        // Keep the test usable even if one optional image cannot be loaded.
         failed[question.id] = true;
+
         console.error(
           `Could not load the image for question ${question.question_order}:`,
-          err
+          {
+            path: imagePath,
+            error: err,
+          }
         );
       }
     }
@@ -246,9 +263,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
 
       answersRef.current = previousAnswers;
 
-      // Load student answer previews and teacher-provided question images.
-      // A question image preview failure must not prevent the student
-      // from starting or completing the test.
+      // Load student answer previews and teacher question images.
       await Promise.all([
         loadImagePreviews(previousAnswers),
         loadQuestionImagePreviews(questionData),
@@ -355,6 +370,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
 
       saveAnswer(questionId, answer).catch((err) => {
         console.error("Answer saving failed:", err);
+
         setError(
           "An answer could not be saved. Please check your connection."
         );
@@ -416,7 +432,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
           const uniqueName =
             `${crypto.randomUUID()}-${safeName}`;
 
-          // The first folder is the authenticated user's ID.
+          // Student answer images remain in test-materials.
           const storagePath =
             `${user.id}/${attempt.id}/${questionId}/${uniqueName}`;
 
@@ -549,6 +565,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
 
     const answer = answers[question.id] || {};
     const imagePaths = answer.image_paths || [];
+
     const isUploading = Boolean(
       uploadingImages[question.id]
     );
@@ -589,7 +606,6 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
                 selectedFiles
               );
 
-              // Allows selecting the same image again if needed.
               event.target.value = "";
             }}
           />
@@ -673,6 +689,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
     if (submitStartedRef.current || submitted) return;
 
     const answeredCount = getAnsweredCount();
+
     const unansweredCount =
       questions.length - answeredCount;
 
@@ -684,6 +701,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
       setError(
         `You still have ${unansweredCount} unanswered question(s). Please answer all questions before submitting.`
       );
+
       return;
     }
 
@@ -728,6 +746,7 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
       }
 
       setSubmitted(true);
+
       setStatusMessage(
         "Your submission was saved. Grading is processing..."
       );
@@ -1303,7 +1322,8 @@ function StudentTestRunner({ test, onBack, onSubmitted }) {
 
               {questionImageErrors[currentQuestion.id] && (
                 <p className="runner-hint">
-                  The question image could not be loaded. Please inform your teacher.
+                  The question image could not be loaded.
+                  Please inform your teacher.
                 </p>
               )}
 
