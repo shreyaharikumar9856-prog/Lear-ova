@@ -1,478 +1,22 @@
-/* ==========================================================
-   LEARNOVA — CHRISTMAS THEME
-   Visual-only overrides. Existing app logic and data untouched.
-========================================================== */
-
-:root {
-  color-scheme: light;
-  --xmas-red: #bd2638;
-  --xmas-red-dark: #991d2d;
-  --xmas-red-soft: #fff0f1;
-  --xmas-green: #28734e;
-  --xmas-green-dark: #1d593c; 
-  --xmas-gold: #e4bd68;
-  --xmas-cream: #fffaf7;
-  --xmas-plum: #514064;
-}
-
-/* Warm red winter atmosphere across student and teacher areas. */
-html, body {
-  background: #fff0f0;
-}
+/* CHRISTMAS BACKGROUND */
 body {
-  color: var(--xmas-plum);
-  background-image:
-    radial-gradient(ellipse at 8% 5%, rgba(255, 210, 214, .62), transparent 34%),
-    radial-gradient(ellipse at 94% 12%, rgba(255, 225, 218, .7), transparent 35%),
-    linear-gradient(145deg, #fff0f0 0%, #fff7f3 55%, #fcebed 100%);
-}
-#root {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
+  background: linear-gradient(135deg, #4b0612, #8b1025, #4b0612) !important;
 }
 
-/* Gentle snow, always click-through. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: -110vh 0 0;
-  z-index: 50;
-  pointer-events: none;
-  background-repeat: repeat;
-  will-change: transform;
-}
-body::before {
-  opacity: .48;
-  background-image:
-    radial-gradient(3px 3px at 30px 40px, #fff 98%, transparent),
-    radial-gradient(2px 2px at 110px 150px, #fff 98%, transparent),
-    radial-gradient(3px 3px at 190px 90px, #fff 98%, transparent),
-    radial-gradient(2px 2px at 260px 210px, #ffe4e7 98%, transparent);
-  background-size: 310px 280px;
-  animation: learnova-xmas-snow 24s linear infinite;
-}
-body::after {
-  opacity: .28;
-  background-image:
-    radial-gradient(2px 2px at 50px 80px, #fff 98%, transparent),
-    radial-gradient(2px 2px at 170px 190px, #ffe3e6 98%, transparent),
-    radial-gradient(3px 3px at 240px 35px, #fff 98%, transparent);
-  background-size: 370px 330px;
-  animation: learnova-xmas-snow 36s linear infinite;
-}
-@keyframes learnova-xmas-snow {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(24px, 110vh, 0); }
-}
-
-/* Student dashboard */
-.app {
-  background: linear-gradient(145deg, #fff0f0 0%, #fff6f3 58%, #fcebed 100%);
-}
-.sidebar {
-  border-right-color: #f0dada;
-  box-shadow: 5px 0 22px rgba(125, 34, 48, .045);
-}
-.brand-icon, .teacher-brand-icon {
-  background: #ffe6e8;
-}
-.menu-item:hover, .menu-item.active {
-  background: #ffe7e9;
-  color: var(--xmas-red-dark);
-}
-.menu-item.active {
-  box-shadow: inset 3px 0 var(--xmas-red);
-}
-.sidebar-bottom, .teacher-sidebar-footer {
-  background: #edf6ee;
-}
-.hero-card {
-  background:
-    radial-gradient(circle at 88% 20%, rgba(255,255,255,.18) 0 5%, transparent 5.5%),
-    linear-gradient(112deg, #a91f32 0%, #c83243 54%, #e45a61 100%);
-  border: 1px solid #a92335;
-  box-shadow: 0 12px 28px rgba(153, 29, 45, .15);
-}
-.hero-text h2,
-.hero-text > p,
-.hero-caption {
-  color: #fff !important;
-}
-.hero-text h2 span {
-  color: #ffe4a8 !important;
-}
-.tiny-tag {
-  color: #a11f31;
-  background: rgba(255,255,255,.94);
-}
-.sun-circle {
-  background: #ffe4a8;
-}
-.hero-caption {
-  background: rgba(133, 22, 39, .82);
-  border-color: rgba(255,255,255,.8);
-}
-.hero-bear {
-  background: #fff0e9;
-  border-color: rgba(255,255,255,.85);
-  box-shadow: 0 13px 25px rgba(75, 12, 24, .2);
-  animation: characterFloat 3s ease-in-out infinite;
-}
-.primary-button, .runner-primary-button, .runner-submit-button {
-  background: #28734e;
-  box-shadow: 0 5px 14px rgba(20, 77, 49, .2);
-}
-.primary-button:hover, .runner-primary-button:hover, .runner-submit-button:hover {
-  background: #1d593c;
-}
-.secondary-button {
-  border-color: #f0dada;
-  background: #fff7f5;
-  color: #8e2434;
-}
-.secondary-button:hover {
-  background: #ffe8e8;
-}
-.panel, .stat-card {
-  border-color: #f0dddd;
-  box-shadow: 0 5px 18px rgba(125, 34, 48, .045);
-}
-.plan-date {
-  background: #edf6ee;
-  color: #245b45;
-}
-.bottom-banner {
-  border-color: #f0dada;
-  background: linear-gradient(100deg, #fff0f0, #fff8ef);
-}
-.banner-stars { color: var(--xmas-gold); }
-
-/* Teacher dashboard */
-.teacher-app-shell {
-  background: linear-gradient(145deg, #fff0f0 0%, #fff7f3 58%, #fcebed 100%);
-  --teacher-accent: #bd2638;
-}
-.teacher-sidebar {
-  border-right-color: #f0dada;
-  box-shadow: 5px 0 22px rgba(125, 34, 48, .045);
-}
-.teacher-sidebar-profile { background: #fff0f0; }
-.teacher-nav-item:hover, .teacher-nav-item.active {
-  background: #ffe7e9;
-  color: #991d2d;
-}
-.teacher-nav-item.active { box-shadow: inset 3px 0 #bd2638; }
-.teacher-topbar { border-bottom-color: #f0dada; }
-.teacher-topbar-badge {
-  border-color: #f0dada;
-  background: #fff8f5;
-}
-.teacher-overview-stat, .teacher-panel {
-  border-color: #f0dddd;
-  box-shadow: 0 5px 18px rgba(125, 34, 48, .045);
-}
-.teacher-stat-lilac { background: #fff0f1; }
-.teacher-stat-mint { background: #edf6ee; }
-.teacher-stat-peach { background: #fff1e9; }
-.teacher-stat-blue { background: #eef5fb; }
-.teacher-count-pill, .teacher-status-message {
-  background: #edf6ee;
-  color: #245b45 !important;
-}
-.teacher-primary-button { background: #bd2638; }
-.teacher-primary-button:hover { background: #991d2d; }
-.teacher-table th { background: #fdf0ef; }
-.teacher-table tbody tr:hover { background: #fff7f4; }
-
-/* Other learning modules: shared headers, cards, controls and tables. */
-.auth-page { background: linear-gradient(145deg, #fff0f0, #fff7f3) !important; }
-.auth-card {
-  border-color: #f0dada !important;
-  box-shadow: 0 18px 55px rgba(125, 34, 48, .10) !important;
-}
-.auth-submit { background: #bd2638 !important; }
-.auth-submit:hover { background: #991d2d !important; }
-
-.homework-page-header, .tm-header,
-.student-tests-header, .timetable-header, .subjects-welcome,
-.gamification-header, .snm-header, .tts-page-heading,
-.report-heading, .mystery-admin-header {
-  background: linear-gradient(112deg, #ffe9e9 0%, #fff5ed 54%, #edf6ee 100%);
-  border-color: #f0dada;
-}
-.homework-panel, .homework-assigned-section, .tm-panel,
-.mystery-unlock, .mystery-admin-panel, .report-paper,
-.sl-list-card, .sl-podium-card, .student-test-card,
-.student-test-detail-panel, .student-result-card,
-.timetable-summary-card, .timetable-day, .timetable-class-card,
-.student-subject-card, .subject-notes-panel, .subject-note-card,
-.gamification-league-card, .gamification-list-card,
-.gamification-achievement-card, .gamification-avatar-card,
-.gamification-reward-form, .tts-list-panel, .tts-question-card,
-.tts-detail-summary, .tts-review-status, .tts-review-actions,
-.snm-panel, .snm-note-card, .snm-subject-group {
-  border-color: #f0dddd;
-  box-shadow: 0 5px 18px rgba(125, 34, 48, .045);
-}
-.homework-upload-button, .homework-submit-button, .mystery-spin-button,
-.sl-refresh, .sl-retry, .join-class-button, .subject-card-open-button,
-.subject-note-open-button, .snm-primary-button, .tts-refresh-button,
-.tts-view-button, .tts-back-button, .tts-save-button,
-.report-button, .report-actions .report-button {
-  background: #28734e;
-}
-.homework-upload-button:hover, .homework-submit-button:hover,
-.mystery-spin-button:hover:not(:disabled), .sl-refresh:hover,
-.sl-retry:hover, .join-class-button:hover,
-.subject-card-open-button:hover, .subject-note-open-button:hover:not(:disabled),
-.snm-primary-button:hover:not(:disabled), .tts-refresh-button:hover:not(:disabled),
-.tts-view-button:hover, .tts-back-button:hover,
-.tts-save-button:hover:not(:disabled), .report-button:hover:not(:disabled),
-.report-actions .report-button:hover:not(:disabled) {
-  background: #1d593c;
-}
-.tts-release-button { background: #bd2638; }
-.tts-release-button:hover:not(:disabled) { background: #991d2d; }
-.student-tests-header h2, .timetable-header h2, .subjects-welcome h2,
-.gamification-header h2, .snm-header h2, .tts-page-heading h2,
-.report-heading h2, .mystery-admin-header h2 {
-  color: #514064 !important;
-}
-.student-tests-eyebrow, .timetable-tag, .subjects-label,
-.snm-eyebrow, .tts-eyebrow { color: #28734e !important; }
-.sl-table th, .tts-table th, .mystery-admin-table th, .report-table th {
-  background: #edf6ee;
-  color: #245b45;
-}
-.sl-table td, .tts-table td, .mystery-admin-table td, .report-table td {
-  border-color: #f0e7e4;
-}
-.sl-table tbody tr:hover, .mystery-admin-table tbody tr:hover {
-  background: #fff7f4;
-}
-input, select, textarea { accent-color: #28734e; }
-:where(button, a, input, select, textarea):focus-visible {
-  outline: 3px solid rgba(40, 115, 78, .35);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none; }
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-@media (max-width: 700px) {
-  body::before, body::after { opacity: .2; }
-}
-
-/* LEARNOVA CHRISTMAS — STRONGER RED BACKGROUND */
-
-html,
-body,
-#root {
-  background: #fce4e4 !important;
-}
-
-.app,
-.teacher-app-shell {
-  background: linear-gradient(
-    135deg,
-    #f8dada 0%,
-    #fce8e8 50%,
-    #fff0ed 100%
-  ) !important;
-}
-
-/* Keep content readable */
-.panel,
-.stat-card,
-.teacher-panel,
-.teacher-overview-stat {
-  background-color: #ffffff !important;
-}
-
-/* Christmas red headings and accents */
-.hero-card,
-.homework-page-header,
-.tm-header {
-  background: linear-gradient(
-    110deg,
-    #f8d1d4,
-    #fce5e5,
-    #f5e8df
-  ) !important;
-}
-
-/* Festive navigation */
-.menu-item.active,
-.teacher-nav-item.active {
-  background: #f8dada !important;
-  color: #a93649 !important;
-}
-
-/* ===== LEARNOVA DEEP RED CHRISTMAS LOOK ===== */
-
-html,
-body,
-#root {
-  background: #5b0715 !important;
-}
-
-body {
-  background-image:
-    radial-gradient(ellipse at top, #941b30 0%, transparent 55%),
-    linear-gradient(145deg, #4b0612, #760d20 60%, #3b0711) !important;
-}
-
-.app,
-.teacher-app-shell {
-  background: linear-gradient(
-    135deg,
-    #650b1b,
-    #86172a 55%,
-    #4d0815
-  ) !important;
-}
-
-/* Keep cards bright and readable */
-.panel,
-.stat-card,
-.teacher-panel,
-.teacher-overview-stat {
-  background: #fff !important;
-}
-
-/* Deep red Christmas hero */
-.hero-card {
-  background: linear-gradient(
-    115deg,
-    #8b1025,
-    #bd2638,
-    #650b1b
-  ) !important;
-}
-
-/* Christmas decorations */
-.xmas-decorations {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.xmas-tree,
-.xmas-snowman,
-.xmas-candles,
-.xmas-gifts {
-  position: absolute;
-  display: block;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .25));
-}
-
-.xmas-tree {
-  font-size: clamp(65px, 9vw, 125px);
-  animation: xmas-float 4s ease-in-out infinite;
-}
-
-.xmas-tree-one {
-  right: 12px;
-  bottom: 20px;
-}
-
-.xmas-tree-two {
-  left: 12px;
-  bottom: 20px;
-  font-size: clamp(50px, 7vw, 90px);
-  animation-delay: 1s;
-}
-
-.xmas-snowman {
-  right: 25px;
-  top: 130px;
-  font-size: 65px;
-}
-
-.xmas-candles {
-  left: 22px;
-  top: 48%;
-  font-size: 38px;
-}
-
-.xmas-gifts {
-  right: 28px;
-  bottom: 155px;
-  font-size: 38px;
-}
-
-@keyframes xmas-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-/* Mobile spacing */
-@media (max-width: 700px) {
-  .xmas-tree-one {
-    right: 2px;
-    bottom: 5px;
-  }
-
-  .xmas-tree-two,
-  .xmas-candles {
-    display: none;
-  }
-
-  .xmas-snowman {
-    top: 100px;
-    right: 5px;
-    font-size: 42px;
-  }
-
-  .xmas-gifts {
-    right: 5px;
-    bottom: 100px;
-    font-size: 27px;
-  }
-}
-/* CHRISTMAS GOLD SIDEBAR */
-.sidebar {
-  background: linear-gradient(
-    180deg,
-    #f8e5ad,
-    #e9c56e,
-    #f5dda0
-  ) !important;
-}
-
-/* PURPLE LEARNOVA BRAND */
-.brand h2 {
-  color: #7137a8 !important;
+/* GOLD WELCOME HEADING */
+.topbar h1 {
+  color: #f5cf65 !important;
   font-weight: 900 !important;
 }
 
-/* CHRISTMAS TITLE */
-.xmas-banner {
-  text-align: center;
-  color: #d4a52c;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  padding: 12px;
-  position: relative;
-  z-index: 5;
-}
-
-/* SNOWMAN */
-.xmas-snowman {
-  position: absolute;
-  right: 25px;
-  top: 130px;
-  font-size: 65px;
+/* GOLD DASHBOARD BOXES */
+.panel,
+.stat-card,
+.teacher-panel,
+.teacher-overview-stat,
+.bottom-banner {
+  background: linear-gradient(145deg, #fff0bd, #e9c56e) !important;
+  border: 1px solid #d4a52c !important;
 }
 
 /* CHRISTMAS DECORATIONS */
@@ -484,50 +28,72 @@ body {
   overflow: hidden;
 }
 
-.xmas-tree,
-.xmas-candles,
-.xmas-gifts {
+.xmas-decorations span {
   position: absolute;
   display: block;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
 }
 
-.xmas-tree-one {
-  right: 12px;
-  bottom: 20px;
-  font-size: 100px;
+.xmas-tree {
+  font-size: 85px;
+  animation: xmas-float 4s ease-in-out infinite;
 }
 
-.xmas-tree-two {
-  left: 12px;
-  bottom: 20px;
-  font-size: 75px;
+.xmas-tree-one { right: 12px; bottom: 20px; }
+.xmas-tree-two { left: 12px; bottom: 20px; }
+
+.xmas-snowman {
+  font-size: 48px;
+  top: 15%;
+  right: 5%;
 }
 
 .xmas-candles {
-  left: 22px;
-  top: 48%;
-  font-size: 38px;
+  font-size: 35px;
+  left: 3%;
+  top: 35%;
 }
 
 .xmas-gifts {
-  right: 28px;
-  bottom: 155px;
-  font-size: 38px;
+  font-size: 35px;
+  right: 4%;
+  bottom: 25%;
 }
 
-@media (max-width: 700px) {
-  .xmas-banner {
-    font-size: 17px;
-  }
+/* ADDITIONAL DECORATIONS */
+.xmas-decorations::before {
+  content: "☃️   🕯️      ❄️      ☃️      🕯️     ❄️";
+  position: absolute;
+  top: 25%;
+  left: 2%;
+  right: 2%;
+  font-size: 30px;
+  line-height: 5;
+  word-spacing: 35px;
+  opacity: .9;
+}
 
-  .xmas-tree-two,
-  .xmas-candles {
-    display: none;
-  }
+.xmas-decorations::after {
+  content: "🎁      ❄️      🕯️      ☃️      🎄";
+  position: absolute;
+  bottom: 5%;
+  left: 2%;
+  right: 2%;
+  font-size: 30px;
+  word-spacing: 35px;
+  opacity: .9;
+}
 
-  .xmas-snowman {
-    right: 5px;
-    top: 100px;
-    font-size: 42px;
-  }
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media(max-width:700px) {
+  .xmas-tree { font-size: 55px; }
+  .xmas-snowman { font-size: 32px; }
+  .xmas-candles { font-size: 25px; }
+  .xmas-gifts { font-size: 25px; }
+  .xmas-decorations::before,
+  .xmas-decorations::after { font-size: 20px; }
 }
