@@ -11,6 +11,7 @@ import StudentTests from "./StudentTests";
 import StudentLeaderboard from "./StudentLeaderboard";
 import MysteryUnlock from "./MysteryUnlock"; 
 import "./App.css";
+import "./ChristmasTheme.css";
 
 function formatScheduleTime(value) {
   if (!value) return "Time TBA";
@@ -567,7 +568,7 @@ function App() {
         </div>
 
         <div className="profile">
-          <div className="avatar">🐻</div>
+          <div className="avatar">🎅</div>
 
           <div>
             <h3>
@@ -663,7 +664,7 @@ function App() {
               🔔<span></span>
             </button>
 
-            <div className="top-avatar">🐻</div>
+            <div className="top-avatar">🎅</div>
           </div>
         </header>
 
@@ -775,7 +776,7 @@ function App() {
                     className="hero-character-image"
                   />
                 ) : (
-                  <div className="hero-bear">🐻</div>
+                  <div className="hero-bear" role="img" aria-label="Santa Claus">🎅</div>
                 )}
 
                 <div className="floating-star">⭐</div>
