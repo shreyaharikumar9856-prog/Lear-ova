@@ -2408,11 +2408,6 @@ textarea {
 /* =========================================
    LEARNOVA — RESPONSIVE SIDEBAR & FULL WIDTH
    ========================================= */
-/* ==========================================
-   LEARNOVA — FULL WIDTH + PROPER SIDEBAR
-   ========================================== */
-
-/* Remove unwanted page width restrictions */
 html,
 body,
 #root {
