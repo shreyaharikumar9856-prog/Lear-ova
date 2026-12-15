@@ -439,4 +439,95 @@ body {
     font-size: 27px;
   }
 }
+/* CHRISTMAS GOLD SIDEBAR */
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #f8e5ad,
+    #e9c56e,
+    #f5dda0
+  ) !important;
+}
 
+/* PURPLE LEARNOVA BRAND */
+.brand h2 {
+  color: #7137a8 !important;
+  font-weight: 900 !important;
+}
+
+/* CHRISTMAS TITLE */
+.xmas-banner {
+  text-align: center;
+  color: #d4a52c;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 12px;
+  position: relative;
+  z-index: 5;
+}
+
+/* SNOWMAN */
+.xmas-snowman {
+  position: absolute;
+  right: 25px;
+  top: 130px;
+  font-size: 65px;
+}
+
+/* CHRISTMAS DECORATIONS */
+.xmas-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-tree,
+.xmas-candles,
+.xmas-gifts {
+  position: absolute;
+  display: block;
+}
+
+.xmas-tree-one {
+  right: 12px;
+  bottom: 20px;
+  font-size: 100px;
+}
+
+.xmas-tree-two {
+  left: 12px;
+  bottom: 20px;
+  font-size: 75px;
+}
+
+.xmas-candles {
+  left: 22px;
+  top: 48%;
+  font-size: 38px;
+}
+
+.xmas-gifts {
+  right: 28px;
+  bottom: 155px;
+  font-size: 38px;
+}
+
+@media (max-width: 700px) {
+  .xmas-banner {
+    font-size: 17px;
+  }
+
+  .xmas-tree-two,
+  .xmas-candles {
+    display: none;
+  }
+
+  .xmas-snowman {
+    right: 5px;
+    top: 100px;
+    font-size: 42px;
+  }
+}
