@@ -3,7 +3,7 @@ import { supabase } from "./supabaseClient";
 import Auth from "./Auth";
 import TeacherDashboard from "./TeacherDashboard";
 import StudentHomework from "./StudentHomework";
-import StudentGamification from "./StudentGamification";
+import StudentGamification from "./StudentGamification"; 
 import StudentTimetable from "./StudentTimetable";
 import StudentSubjects from "./StudentSubjects";
 import StudentAnnouncements from "./StudentAnnouncements";
