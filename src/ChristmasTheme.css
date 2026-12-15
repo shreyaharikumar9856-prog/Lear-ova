@@ -97,3 +97,63 @@ body {
   .xmas-decorations::before,
   .xmas-decorations::after { font-size: 20px; }
 }
+/* GREEN CHRISTMAS HEADING */
+.xmas-banner {
+  color: #16833b !important;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* CHRISTMAS DECORATIONS ON BOTH OUTER SIDES */
+.xmas-decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Keep the main golden dashboard above the decorations */
+.main-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Large trees in the bottom corners */
+.xmas-tree-one {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  font-size: 100px;
+}
+
+.xmas-tree-two {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  font-size: 100px;
+}
+
+/* Decorations on both sides */
+.xmas-snowman {
+  position: fixed;
+  right: 15px;
+  top: 25%;
+  font-size: 45px;
+}
+
+.xmas-candles {
+  position: fixed;
+  left: 15px;
+  top: 35%;
+  font-size: 35px;
+}
+
+.xmas-gifts {
+  position: fixed;
+  right: 15px;
+  bottom: 30%;
+  font-size: 35px;
+}
