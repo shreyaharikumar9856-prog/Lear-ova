@@ -846,7 +846,7 @@ body {
   .xmas-banner::after {
     content: "🎄✨";
     right: 2px;
-    font-size: 13px;
+    font-size: 30px;
   }
 }
 
@@ -872,8 +872,221 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-tree,
+   
   .xmas-decorations::before,
   .xmas-decorations::after {
+    animation: none !important;
+  }
+}
+/* =====================================================
+   LEARNOVA — CHRISTMAS TYPOGRAPHY UPGRADE
+   Elegant Fonts • Better Readability • Shiny Heading
+   ===================================================== */
+
+
+/* 1. GLOBAL FONT STYLE */
+
+body {
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+
+  font-size: 16.5px !important;
+  line-height: 1.55 !important;
+  color: #fff8f0 !important;
+}
+
+
+/* 2. MAKE GENERAL TEXT MORE READABLE */
+
+p,
+span,
+label,
+li,
+td,
+th,
+small,
+input,
+textarea,
+select,
+button {
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif !important;
+}
+
+/* Slightly increase normal text */
+
+p,
+li,
+td,
+label {
+  font-size: 1.04em;
+}
+
+
+/* 3. DASHBOARD HEADINGS */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    sans-serif !important;
+
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+
+h1 {
+  font-size: 1.85rem !important;
+}
+
+h2 {
+  font-size: 1.55rem !important;
+}
+
+h3 {
+  font-size: 1.25rem !important;
+}
+
+
+/* 4. MERRY CHRISTMAS — LUXURY SHINY EFFECT */
+
+.xmas-banner {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif !important;
+
+  font-size: clamp(20px, 4vw, 36px) !important;
+
+  font-weight: 900 !important;
+  letter-spacing: 3px !important;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffe2a0 20%,
+    #fff8dc 38%,
+    #e9b94d 50%,
+    #fff4c4 65%,
+    #ffffff 80%,
+    #f3d17d 100%
+  ) !important;
+
+  background-size: 250% auto !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+
+  animation: xmas-shimmer 5s linear infinite;
+
+  text-shadow:
+    0 0 12px rgba(255, 222, 150, 0.18) !important;
+
+  line-height: 1.5 !important;
+}
+
+
+/* 5. SHIMMER ANIMATION */
+
+@keyframes xmas-shimmer {
+  0% {
+    background-position: 100% center;
+  }
+
+  100% {
+    background-position: -150% center;
+  }
+}
+
+
+/* 6. WELCOME TEXT */
+
+.welcome-banner h1,
+.welcome-card h1,
+.welcome-section h1,
+.welcome-box h1 {
+  font-size: clamp(24px, 3vw, 35px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.3px !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+}
+
+
+/* 7. TOP NAVIGATION */
+
+.topbar h1 {
+  font-size: 1.65rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+}
+
+
+/* 8. BUTTONS */
+
+button {
+  font-size: 1rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+
+/* 9. SMALL TEXT AND LABELS */
+
+small {
+  font-size: 0.88rem !important;
+  line-height: 1.5;
+}
+
+
+/* 10. MOBILE READABILITY */
+
+@media (max-width: 700px) {
+
+  body {
+    font-size: 15.5px !important;
+  }
+
+  h1 {
+    font-size: 1.55rem !important;
+  }
+
+  h2 {
+    font-size: 1.35rem !important;
+  }
+
+  h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .xmas-banner {
+    font-size: 20px !important;
+    letter-spacing: 1px !important;
+  }
+
+  button {
+    font-size: 0.95rem !important;
+  }
+}
+
+
+/* 11. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-banner {
     animation: none !important;
   }
 }
