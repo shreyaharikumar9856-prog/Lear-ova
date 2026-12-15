@@ -2405,4 +2405,359 @@ textarea {
     font-size: 55px;
   }
 }
+/* =========================================
+   LEARNOVA — RESPONSIVE SIDEBAR & FULL WIDTH
+   ========================================= */
 
+/* Main app layout */
+.app {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Desktop sidebar */
+.sidebar {
+  width: 252px;
+  min-width: 252px;
+  flex-shrink: 0;
+  transition:
+    width 0.3s ease,
+    min-width 0.3s ease,
+    padding 0.3s ease,
+    transform 0.3s ease;
+  overflow-x: hidden;
+  z-index: 100;
+}
+
+/* Collapsed desktop sidebar */
+.app.sidebar-collapsed .sidebar {
+  width: 76px;
+  min-width: 76px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Hide text when sidebar is collapsed */
+.app.sidebar-collapsed .brand > div:last-child,
+.app.sidebar-collapsed .profile > div:last-child,
+.app.sidebar-collapsed .menu-heading,
+.app.sidebar-collapsed .menu-item,
+.app.sidebar-collapsed .sidebar-bottom,
+.app.sidebar-collapsed .settings-button {
+  transition: opacity 0.15s ease;
+}
+
+/* Brand */
+.app.sidebar-collapsed .brand {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app.sidebar-collapsed .brand > div:last-child {
+  display: none;
+}
+
+/* Profile */
+.app.sidebar-collapsed .profile {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app.sidebar-collapsed .profile > div:last-child {
+  display: none;
+}
+
+/* Navigation */
+.app.sidebar-collapsed .menu-heading,
+.app.sidebar-collapsed .sidebar-bottom,
+.app.sidebar-collapsed .settings-button {
+  display: none;
+}
+
+.app.sidebar-collapsed .sidebar nav {
+  align-items: center;
+}
+
+.app.sidebar-collapsed .menu-item {
+  justify-content: center;
+  width: 48px;
+  min-width: 48px;
+  padding: 12px 0;
+  font-size: 0;
+  gap: 0;
+}
+
+.app.sidebar-collapsed .menu-item > span:first-child {
+  font-size: 20px;
+}
+
+.app.sidebar-collapsed .menu-item .message-dot {
+  display: none;
+}
+
+/* Main content uses remaining width */
+.main-content {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  transition: padding 0.3s ease;
+}
+
+/* Hamburger button */
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  font-size: 23px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+  margin-right: 14px;
+}
+
+.sidebar-toggle:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Keep topbar items aligned */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar > div:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Backdrop hidden on desktop */
+.sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .main-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .app.sidebar-collapsed .main-content {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE SIDEBAR
+   ========================================= */
+
+@media (max-width: 720px) {
+  .app {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  /* Slide-out sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(290px, 85vw);
+    min-width: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 22px 18px;
+    background: #ffffff;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+    z-index: 1002;
+    box-shadow: none;
+  }
+
+  .app.mobile-sidebar-open .sidebar {
+    width: min(290px, 85vw);
+    min-width: 0;
+    transform: translateX(0);
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Restore full sidebar content on mobile */
+  .app.sidebar-collapsed .sidebar {
+    width: min(290px, 85vw);
+    min-width: 0;
+    padding: 22px 18px;
+  }
+
+  .app.sidebar-collapsed .brand {
+    justify-content: flex-start;
+  }
+
+  .app.sidebar-collapsed .brand > div:last-child,
+  .app.sidebar-collapsed .profile > div:last-child,
+  .app.sidebar-collapsed .menu-heading,
+  .app.sidebar-collapsed .sidebar-bottom,
+  .app.sidebar-collapsed .settings-button {
+    display: flex;
+  }
+
+  .app.sidebar-collapsed .menu-heading {
+    display: block;
+  }
+
+  .app.sidebar-collapsed .sidebar-bottom {
+    display: block;
+  }
+
+  .app.sidebar-collapsed .settings-button {
+    display: block;
+  }
+
+  .app.sidebar-collapsed .profile {
+    justify-content: flex-start;
+  }
+
+  .app.sidebar-collapsed .sidebar nav {
+    align-items: stretch;
+  }
+
+  .app.sidebar-collapsed .menu-item {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .app.sidebar-collapsed .menu-item > span:first-child {
+    font-size: 30px;
+  }
+
+  .app.sidebar-collapsed .menu-item .message-dot {
+    display: inline-flex;
+  }
+
+  /* Mobile navigation layout */
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    margin-top: 17px;
+    padding-bottom: 12px;
+    overflow: visible;
+  }
+
+  .menu-item {
+    width: 100%;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  /* Mobile backdrop */
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(25, 10, 20, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+    z-index: 1001;
+  }
+
+  .app.mobile-sidebar-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Main content */
+  .main-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px 15px;
+  }
+
+  /* Hamburger */
+  .sidebar-toggle {
+    width: 40px;
+    height: 40px;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .topbar > div:first-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar-right {
+    flex-shrink: 0;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+   ========================================= */
+
+@media (max-width: 420px) {
+  .main-content {
+    padding: 16px 11px;
+  }
+
+  .sidebar-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 50px;
+  }
+
+  .topbar {
+    gap: 6px;
+  }
+}
