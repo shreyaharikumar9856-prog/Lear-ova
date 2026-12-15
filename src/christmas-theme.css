@@ -269,3 +269,48 @@ input, select, textarea { accent-color: #28734e; }
 @media (max-width: 700px) {
   body::before, body::after { opacity: .2; }
 }
+
+/* LEARNOVA CHRISTMAS — STRONGER RED BACKGROUND */
+
+html,
+body,
+#root {
+  background: #fce4e4 !important;
+}
+
+.app,
+.teacher-app-shell {
+  background: linear-gradient(
+    135deg,
+    #f8dada 0%,
+    #fce8e8 50%,
+    #fff0ed 100%
+  ) !important;
+}
+
+/* Keep content readable */
+.panel,
+.stat-card,
+.teacher-panel,
+.teacher-overview-stat {
+  background-color: #ffffff !important;
+}
+
+/* Christmas red headings and accents */
+.hero-card,
+.homework-page-header,
+.tm-header {
+  background: linear-gradient(
+    110deg,
+    #f8d1d4,
+    #fce5e5,
+    #f5e8df
+  ) !important;
+}
+
+/* Festive navigation */
+.menu-item.active,
+.teacher-nav-item.active {
+  background: #f8dada !important;
+  color: #a93649 !important;
+}
