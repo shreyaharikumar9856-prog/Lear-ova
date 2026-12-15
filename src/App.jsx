@@ -561,7 +561,7 @@ function App() {
       <
 /* ===== LEARNOVA DEEP RED CHRISTMAS LOOK ===== */
 
-html,
+html
 body,
 #root {
   background: #5b0715 !important;
