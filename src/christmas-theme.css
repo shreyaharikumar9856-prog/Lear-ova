@@ -1,0 +1,690 @@
+/* ==========================================================
+   LEARNOVA — SEASONAL CHRISTMAS THEME
+   Presentation-only overrides. Remove this import to revert.
+   No application logic, Supabase calls, or data are changed.
+========================================================== */
+
+:root {
+  color-scheme: light;
+  --xmas-red: #c94b5a;
+  --xmas-red-dark: #a93649;
+  --xmas-green: #34785b;
+  --xmas-green-dark: #245b45;
+  --xmas-gold: #d7ad5b;
+  --xmas-plum: #514064;
+  --xmas-cream: #fffaf5;
+  --xmas-border: #efe2e2;
+}
+
+html,
+body {
+  background: #fffaf7;
+}
+
+body {
+  color: var(--xmas-plum);
+  background-image:
+    radial-gradient(ellipse at 8% 5%, rgba(223, 241, 231, .48), transparent 30%),
+    radial-gradient(ellipse at 94% 10%, rgba(255, 229, 231, .52), transparent 32%);
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* Two gentle snowfall layers, kept above the page but click-through. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -110vh 0 0;
+  z-index: 50;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+body::before {
+  opacity: .42;
+  background-image:
+    radial-gradient(3px 3px at 30px 40px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 110px 150px, #d8e9f5 98%, transparent),
+    radial-gradient(3px 3px at 190px 90px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 260px 210px, #fff 98%, transparent);
+  background-size: 310px 280px;
+  animation: learnova-snow-fall 24s linear infinite;
+}
+
+body::after {
+  opacity: .25;
+  background-image:
+    radial-gradient(2px 2px at 50px 80px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 170px 190px, #dcebf5 98%, transparent),
+    radial-gradient(3px 3px at 240px 35px, #fff 98%, transparent);
+  background-size: 370px 330px;
+  animation: learnova-snow-fall 36s linear infinite;
+}
+
+@keyframes learnova-snow-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(24px, 110vh, 0); }
+}
+
+/* Student area */
+.app {
+  background: linear-gradient(145deg, #fffaf7 0%, #fff7f6 54%, #f6fbf7 100%);
+}
+
+.sidebar {
+  border-right-color: #efe4e3;
+  box-shadow: 5px 0 22px rgba(112, 68, 72, .035);
+}
+
+.brand-icon {
+  background: #fff0ed;
+  box-shadow: inset 0 0 0 1px rgba(201, 75, 90, .08);
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #fff0ef;
+  color: var(--xmas-red-dark);
+}
+
+.menu-item.active {
+  box-shadow: inset 3px 0 var(--xmas-red);
+}
+
+.sidebar-bottom {
+  background: #eff7ef;
+}
+
+.hero-card {
+  background: linear-gradient(112deg, #fff0ed 0%, #fff7f0 48%, #edf7f0 100%);
+  border: 1px solid #f2e3df;
+}
+
+.hero-text h2 span {
+  color: var(--xmas-red);
+}
+
+.tiny-tag {
+  color: var(--xmas-green);
+  background: rgba(255,255,255,.88);
+}
+
+.sun-circle {
+  background: #fff0c9;
+}
+
+.hero-caption {
+  color: var(--xmas-green-dark);
+}
+
+.primary-button,
+.runner-primary-button,
+.runner-submit-button {
+  background: var(--xmas-red);
+  box-shadow: 0 5px 14px rgba(201, 75, 90, .18);
+}
+
+.primary-button:hover,
+.runner-primary-button:hover,
+.runner-submit-button:hover {
+  background: var(--xmas-red-dark);
+}
+
+.secondary-button {
+  border-color: #e5eee5;
+  background: #f5faf5;
+  color: var(--xmas-green-dark);
+}
+
+.secondary-button:hover {
+  background: #eaf5ec;
+}
+
+.panel,
+.stat-card {
+  border-color: #efe6e3;
+  box-shadow: 0 5px 18px rgba(100, 68, 75, .035);
+}
+
+.plan-date {
+  background: #edf6ee;
+  color: var(--xmas-green-dark);
+}
+
+.bottom-banner {
+  border-color: #e4eee4;
+  background: linear-gradient(100deg, #f0f8f0, #fff8ef);
+}
+
+.banner-stars {
+  color: var(--xmas-gold);
+}
+
+/* Teacher area */
+.teacher-app-shell {
+  --teacher-plum: #514064;
+  --teacher-text: #554b60;
+  --teacher-muted: #887d8d;
+  --teacher-accent: #c94b5a;
+  background: linear-gradient(145deg, #fffaf7, #f5faf6);
+}
+
+.teacher-sidebar {
+  border-right-color: #eee3df;
+  box-shadow: 5px 0 22px rgba(112, 68, 72, .035);
+}
+
+.teacher-brand-icon {
+  background: #fff0ed;
+}
+
+.teacher-sidebar-profile {
+  background: #fff5f1;
+}
+
+.teacher-nav-item:hover {
+  background: #fff4f1;
+  color: var(--xmas-red-dark);
+}
+
+.teacher-nav-item.active {
+  background: #fff0ed;
+  color: var(--xmas-red-dark);
+  box-shadow: inset 3px 0 var(--xmas-red);
+}
+
+.teacher-sidebar-footer {
+  background: #eff7ef;
+}
+
+.teacher-topbar {
+  border-bottom-color: #eee3df;
+}
+
+.teacher-topbar-badge {
+  border-color: #eadfd9;
+  background: #fffaf5;
+}
+
+.teacher-overview-stat,
+.teacher-panel {
+  border-color: #efe4df;
+  box-shadow: 0 5px 18px rgba(100, 68, 75, .035);
+}
+
+.teacher-stat-lilac { background: #f5effb; }
+.teacher-stat-mint { background: #edf7ee; }
+.teacher-stat-peach { background: #fff1e9; }
+.teacher-stat-blue { background: #eef5fb; }
+
+.teacher-count-pill,
+.teacher-status-message {
+  background: #f0f7ef;
+  color: var(--xmas-green-dark) !important;
+}
+
+.teacher-primary-button {
+  background: var(--xmas-red);
+}
+
+.teacher-primary-button:hover {
+  background: var(--xmas-red-dark);
+}
+
+.teacher-table th {
+  background: #f5f8f2;
+}
+
+.teacher-table tbody tr:hover {
+  background: #fff9f5;
+}
+
+/* Login and authentication */
+.auth-page {
+  background: linear-gradient(145deg, #fff8f5, #f1f8f2) !important;
+}
+
+.auth-card {
+  border-color: #efe2df !important;
+  box-shadow: 0 18px 55px rgba(105, 65, 70, .10) !important;
+}
+
+.auth-submit {
+  background: var(--xmas-red) !important;
+}
+
+.auth-submit:hover {
+  background: var(--xmas-red-dark) !important;
+}
+
+/* Common panels and controls used by the other learning modules. */
+.homework-page-header,
+.tm-header {
+  background: linear-gradient(115deg, #fff0ed, #fff8ef 55%, #edf7ef);
+  border: 1px solid #f0e2dd;
+}
+
+.homework-panel,
+.homework-assigned-section,
+.tm-panel,
+.mystery-unlock,
+.mystery-admin-panel,
+.report-paper,
+.sl-list-card,
+.sl-podium-card {
+  border-color: #efe4df;
+  box-shadow: 0 5px 18px rgba(100, 68, 75, .035);
+}
+
+.homework-section-icon,
+.tm-subheading,
+.tm-total-marks,
+.mystery-week-pill,
+.mystery-rewards-info,
+.mystery-history {
+  background-color: #f0f7ef;
+}
+
+.homework-upload-button,
+.homework-submit-button,
+.mystery-spin-button,
+.sl-refresh,
+.sl-retry {
+  background: var(--xmas-green);
+}
+
+.homework-upload-button:hover,
+.homework-submit-button:hover,
+.mystery-spin-button:hover:not(:disabled),
+.sl-refresh:hover,
+.sl-retry:hover {
+  background: var(--xmas-green-dark);
+}
+
+.tm-field input:focus,
+.tm-field select:focus,
+.tm-field textarea:focus,
+.teacher-table input:focus,
+.teacher-table select:focus {
+  border-color: #78a889;
+  box-shadow: 0 0 0 3px rgba(52, 120, 91, .10);
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--xmas-green);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: #80a98b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  body::before,
+  body::after {
+    opacity: .18;
+  }
+}
+
+/* ==========================================================
+   EXTENDED COVERAGE — student pages, teacher tools and reports
+   These are visual-only overrides for existing component classes.
+========================================================== */
+
+/* Shared seasonal design tokens */
+:root {
+  --xmas-surface: #ffffff;
+  --xmas-surface-soft: #fff8f5;
+  --xmas-green-soft: #edf6ef;
+  --xmas-red-soft: #fff0ef;
+  --xmas-blue-soft: #f0f6fb;
+  --xmas-text: #51445f;
+  --xmas-muted: #817588;
+  --xmas-line: #efe4e2;
+  --xmas-shadow: 0 5px 18px rgba(91, 63, 70, .055);
+}
+
+/* Common page headers */
+.student-tests-header,
+.timetable-header,
+.subjects-welcome,
+.gamification-header,
+.snm-header,
+.tts-page-heading,
+.report-heading,
+.mystery-admin-header {
+  background: linear-gradient(112deg, #fff0ed 0%, #fff8ef 52%, #edf7ef 100%);
+  border: 1px solid var(--xmas-line);
+  border-radius: 20px;
+}
+
+.student-tests-eyebrow,
+.timetable-tag,
+.subjects-label,
+.snm-eyebrow,
+.tts-eyebrow {
+  color: var(--xmas-green) !important;
+}
+
+.student-tests-header h2,
+.timetable-header h2,
+.subjects-welcome h2,
+.gamification-header h2,
+.snm-header h2,
+.tts-page-heading h2,
+.report-heading h2,
+.mystery-admin-header h2 {
+  color: var(--xmas-plum) !important;
+}
+
+/* Student Tests */
+.student-tests-summary > div,
+.student-test-card,
+.student-test-detail-panel,
+.student-result-card,
+.student-result-feedback,
+.student-result-score,
+.student-result-percentage {
+  border-color: var(--xmas-line);
+  box-shadow: var(--xmas-shadow);
+}
+
+.student-tests-summary > div,
+.student-test-card,
+.student-test-detail-panel,
+.student-result-card {
+  background: var(--xmas-surface);
+}
+
+.student-tests-section-heading > span,
+.student-test-details-button,
+.student-tests-refresh {
+  background: var(--xmas-green-soft);
+  color: var(--xmas-green-dark);
+}
+
+.student-test-details-button:hover,
+.student-tests-refresh:hover {
+  background: #dfefe3;
+}
+
+.student-test-status.available {
+  background: #e8f4e9;
+  color: #286b49;
+}
+
+.student-test-status.upcoming {
+  background: #fff3dc;
+  color: #86621c;
+}
+
+/* Student Timetable */
+.timetable-summary-card,
+.timetable-day,
+.timetable-class-card {
+  background: var(--xmas-surface);
+  border: 1px solid var(--xmas-line);
+  box-shadow: var(--xmas-shadow);
+}
+
+.day-icon {
+  background: var(--xmas-red-soft);
+}
+
+.timetable-summary-card h3,
+.class-time strong {
+  color: var(--xmas-green-dark);
+}
+
+.join-class-button {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.join-class-button:hover {
+  background: var(--xmas-green-dark);
+}
+
+/* Student Subjects and shared subject-note cards */
+.subjects-summary > div,
+.student-subject-card,
+.subject-notes-panel,
+.subject-note-card,
+.subject-note-open-button {
+  border-color: var(--xmas-line);
+  box-shadow: var(--xmas-shadow);
+}
+
+.subjects-summary > div,
+.student-subject-card,
+.subject-notes-panel,
+.subject-note-card {
+  background: var(--xmas-surface);
+}
+
+.student-subject-card:hover,
+.subject-note-card:hover {
+  border-color: #d5e6d8;
+  box-shadow: 0 8px 22px rgba(52, 120, 91, .09);
+}
+
+.subject-card-open-button,
+.subject-note-open-button {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.subject-card-open-button:hover,
+.subject-note-open-button:hover:not(:disabled) {
+  background: var(--xmas-green-dark);
+}
+
+.subject-notes-heading > span,
+.subject-note-icon {
+  background: var(--xmas-red-soft);
+}
+
+/* Student Gamification and rewards */
+.gamification-league-card,
+.gamification-list-card,
+.gamification-achievement-card,
+.gamification-avatar-card,
+.gamification-reward-form {
+  border: 1px solid var(--xmas-line);
+  background: var(--xmas-surface);
+  box-shadow: var(--xmas-shadow);
+  border-radius: 16px;
+}
+
+.gamification-progress-background {
+  background: #e8f1e9;
+}
+
+.gamification-progress-background > div {
+  background: linear-gradient(90deg, var(--xmas-green), #78a98a);
+}
+
+.gamification-refresh {
+  background: var(--xmas-red);
+  color: #fff;
+}
+
+.gamification-refresh:hover {
+  background: var(--xmas-red-dark);
+}
+
+/* Teacher submissions and review */
+.tts-summary-grid article,
+.tts-list-panel,
+.tts-question-card,
+.tts-detail-summary,
+.tts-review-status,
+.tts-review-actions {
+  border: 1px solid var(--xmas-line);
+  background: var(--xmas-surface);
+  box-shadow: var(--xmas-shadow);
+}
+
+.tts-table th {
+  background: #f0f7f0;
+  color: var(--xmas-green-dark);
+}
+
+.tts-table td {
+  border-color: #f1e8e5;
+}
+
+.tts-table tbody tr:hover {
+  background: #fff9f5;
+}
+
+.tts-refresh-button,
+.tts-view-button,
+.tts-back-button,
+.tts-save-button {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.tts-refresh-button:hover:not(:disabled),
+.tts-view-button:hover,
+.tts-back-button:hover,
+.tts-save-button:hover:not(:disabled) {
+  background: var(--xmas-green-dark);
+}
+
+.tts-release-button {
+  background: var(--xmas-red);
+  color: #fff;
+}
+
+.tts-release-button:hover:not(:disabled) {
+  background: var(--xmas-red-dark);
+}
+
+/* Subject notes management */
+.snm-panel,
+.snm-note-card,
+.snm-subject-group {
+  border-color: var(--xmas-line);
+  background: var(--xmas-surface);
+  box-shadow: var(--xmas-shadow);
+}
+
+.snm-panel-icon,
+.snm-upload-icon {
+  background: var(--xmas-green-soft);
+}
+
+.snm-primary-button {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.snm-primary-button:hover:not(:disabled) {
+  background: var(--xmas-green-dark);
+}
+
+.snm-cancel-button {
+  border-color: var(--xmas-line);
+  background: var(--xmas-red-soft);
+  color: var(--xmas-red-dark);
+}
+
+/* Report cards: keep the printed report itself clean and legible. */
+.report-paper {
+  border-color: var(--xmas-line);
+  box-shadow: var(--xmas-shadow);
+}
+
+.report-section-title,
+#learnova-report .report-section-title {
+  border-color: #d9e8dc;
+  color: var(--xmas-green-dark) !important;
+}
+
+.report-button,
+.report-actions .report-button {
+  background: var(--xmas-green);
+  color: #fff;
+}
+
+.report-button:hover:not(:disabled),
+.report-actions .report-button:hover:not(:disabled) {
+  background: var(--xmas-green-dark);
+}
+
+/* Shared form fields across teacher and student modules */
+.homework-field input:focus,
+.homework-field select:focus,
+.homework-field textarea:focus,
+.snm-field input:focus,
+.snm-field select:focus,
+.snm-field textarea:focus,
+.tts-toolbar input:focus,
+.tts-toolbar select:focus,
+.tts-manual-review input:focus,
+.tts-manual-review textarea:focus,
+.report-controls input:focus,
+.report-controls select:focus {
+  border-color: #78a889;
+  box-shadow: 0 0 0 3px rgba(52, 120, 91, .11);
+  outline: none;
+}
+
+/* Tables shared by management pages */
+.sl-table th,
+.tts-table th,
+.mystery-admin-table th,
+.report-table th {
+  background: #f0f7f0;
+  color: var(--xmas-green-dark);
+}
+
+.sl-table td,
+.tts-table td,
+.mystery-admin-table td,
+.report-table td {
+  border-color: #f0e7e4;
+}
+
+.sl-table tbody tr:hover,
+.mystery-admin-table tbody tr:hover {
+  background: #fff9f5;
+}
+
+/* Consistent keyboard focus, without changing click behaviour. */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(52, 120, 91, .35);
+  outline-offset: 2px;
+}
+
+/* Never animate for users who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
