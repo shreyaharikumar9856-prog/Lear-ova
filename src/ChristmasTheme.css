@@ -509,7 +509,7 @@ small,
 /* 13. CHRISTMAS BANNER */
 
 .xmas-banner {
-  font-size: 36px !important;
+  font-size: 80px !important;
   letter-spacing: 4px !important;
   color: #ffffff !important;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
@@ -524,6 +524,145 @@ small,
 
 .xmas-tree {
   z-index: 1;
+}
+
+.main-content {
+  position: relative;
+  z-index: 3;
+}
+/* =====================================================
+   LEARNOVA — FORCE FULL RED BACKGROUND
+   NO WHITE PANELS OR CONTAINERS
+   ===================================================== */
+
+/* Main website background */
+
+html,
+body,
+#root,
+#app {
+  background: #650d1b !important;
+  background-color: #650d1b !important;
+  color: #ffffff !important;
+  min-height: 100vh;
+}
+
+/* Remove backgrounds from EVERY inner container */
+
+#root *,
+#app * {
+  background-color: transparent !important;
+}
+
+/* Remove white background gradients and images
+   from inner interface elements */
+
+#root *:not(.xmas-decorations),
+#app *:not(.xmas-decorations) {
+  background-image: none !important;
+}
+
+/* All dashboard sections remain transparent */
+
+#root main,
+#root section,
+#root article,
+#root aside,
+#root header,
+#root footer,
+#root nav,
+#root div,
+#app main,
+#app section,
+#app article,
+#app aside,
+#app header,
+#app footer,
+#app nav,
+#app div {
+  background-color: transparent !important;
+}
+
+/* All writings white */
+
+#root p,
+#root span,
+#root label,
+#root li,
+#root h1,
+#root h2,
+#root h3,
+#root h4,
+#root td,
+#root th,
+#root small,
+#app p,
+#app span,
+#app label,
+#app li,
+#app h1,
+#app h2,
+#app h3,
+#app h4,
+#app td,
+#app th,
+#app small {
+  color: #ffffff !important;
+}
+
+/* Gold highlights */
+
+.xmas-banner,
+.topbar h1 {
+  color: #ffe2a0 !important;
+}
+
+/* Welcome heading */
+
+.welcome-banner h1,
+.welcome-card h1,
+.welcome-section h1,
+.welcome-box h1 {
+  color: #ffffff !important;
+  font-size: 34px !important;
+  font-weight: 900 !important;
+}
+
+/* Inputs */
+
+#root input,
+#root textarea,
+#root select,
+#app input,
+#app textarea,
+#app select {
+  background: rgba(70, 5, 17, 0.65) !important;
+  color: #ffffff !important;
+  border: 1px solid #d8b45c !important;
+}
+
+#root input::placeholder,
+#root textarea::placeholder,
+#app input::placeholder,
+#app textarea::placeholder {
+  color: #f5dede !important;
+}
+
+/* Keep decorations visible */
+
+.xmas-decorations {
+  background: transparent !important;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.xmas-decorations::before,
+.xmas-decorations::after {
+  background-color: transparent !important;
+}
+
+.xmas-tree {
+  z-index: 2;
 }
 
 .main-content {
