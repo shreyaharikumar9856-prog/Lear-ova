@@ -296,3 +296,237 @@ body {
     animation: none !important;
   }
 }
+/* =====================================================
+   LEARNOVA — FULL RED CHRISTMAS INTERFACE
+   Final Colour Override
+   ===================================================== */
+
+
+/* 1. ENTIRE WEBSITE BACKGROUND */
+
+html,
+body,
+#root,
+#app {
+  background: #650d1b !important;
+  color: #ffffff !important;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at center, #82192c 0%, transparent 75%),
+    linear-gradient(135deg, #4b0713, #751326, #4b0713) !important;
+}
+
+
+/* 2. REMOVE ALL WHITE CENTRAL BACKGROUNDS */
+
+main,
+.main-content,
+.dashboard-content,
+.content-area,
+.main-area,
+.student-content,
+.teacher-content,
+.container,
+.page-content,
+.content-wrapper {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+
+/* 3. DASHBOARD CARDS — RED GLASS EFFECT */
+
+.panel,
+.stat-card,
+.teacher-panel,
+.teacher-overview-stat,
+.bottom-banner,
+.card,
+.dashboard-card,
+.leaderboard-card,
+.subject-card {
+  background: linear-gradient(
+    145deg,
+    rgba(139, 25, 45, 0.96),
+    rgba(91, 10, 27, 0.97)
+  ) !important;
+
+  border: 1px solid rgba(245, 207, 130, 0.4) !important;
+
+  border-radius: 16px !important;
+
+  box-shadow:
+    0 5px 18px rgba(30, 0, 5, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+/* 4. ALL MAIN TEXT — WHITE */
+
+body,
+body p,
+body span,
+body label,
+body li,
+body td,
+body th,
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+  color: #fff8ed;
+}
+
+
+/* 5. HEADINGS — CHAMPAGNE GOLD */
+
+.topbar h1,
+.xmas-banner {
+  color: #ffe2a0 !important;
+  font-weight: 900 !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #ffffff !important;
+}
+
+
+/* 6. WELCOME BANNER — NO BLACK OR WHITE BOX */
+
+.welcome-banner,
+.welcome-card,
+.welcome-section,
+.welcome-box,
+.welcome-header {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.welcome-banner h1,
+.welcome-banner h2,
+.welcome-card h1,
+.welcome-card h2,
+.welcome-section h1,
+.welcome-section h2,
+.welcome-box h1,
+.welcome-box h2 {
+  color: #ffffff !important;
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* 7. SIDEBAR */
+
+aside,
+.sidebar {
+  background: rgba(54, 5, 15, 0.94) !important;
+  color: #ffffff !important;
+}
+
+aside a,
+.sidebar a,
+aside span,
+.sidebar span {
+  color: #fff5e5 !important;
+}
+
+
+/* 8. LINKS AND NAVIGATION */
+
+a {
+  color: #ffe0a0 !important;
+}
+
+a:hover {
+  color: #ffffff !important;
+}
+
+
+/* 9. TABLES AND LEADERBOARD */
+
+table,
+thead,
+tbody,
+tr,
+td,
+th {
+  color: #ffffff !important;
+}
+
+tr {
+  border-color: rgba(255, 225, 170, 0.2) !important;
+}
+
+
+/* 10. FORM FIELDS */
+
+input,
+textarea,
+select {
+  background: #741326 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 220, 160, 0.5) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #f2d5d5 !important;
+}
+
+
+/* 11. BUTTONS — KEEP CLEAR AND VISIBLE */
+
+button {
+  font-weight: 700;
+}
+
+button:not(.refresh-button) {
+  border-color: rgba(255, 220, 150, 0.35);
+}
+
+
+/* 12. SMALL LABELS AND SECONDARY TEXT */
+
+small,
+.caption,
+.subtitle,
+.description {
+  color: #f5e1d9 !important;
+}
+
+
+/* 13. CHRISTMAS BANNER */
+
+.xmas-banner {
+  font-size: 36px !important;
+  letter-spacing: 4px !important;
+  color: #ffffff !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+
+/* 14. KEEP SNOW AND TREES VISIBLE */
+
+.xmas-decorations {
+  pointer-events: none;
+}
+
+.xmas-tree {
+  z-index: 1;
+}
+
+.main-content {
+  position: relative;
+  z-index: 3;
+}
