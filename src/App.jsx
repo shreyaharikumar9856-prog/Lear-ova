@@ -53,8 +53,24 @@ function App() {
   const [checkingRole, setCheckingRole] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // Always open students on the home dashboard after a fresh page load.
   const [activeTab, setActiveTab] = useState("Dashboard");
+
+  // Sidebar controls
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  function handleSidebarToggle() {
+    if (window.matchMedia("(max-width: 720px)").matches) {
+      setIsMobileSidebarOpen((previous) => !previous);
+    } else {
+      setIsSidebarCollapsed((previous) => !previous);
+    }
+  }
+
+  function handleNavigation(tab) {
+    setActiveTab(tab);
+    setIsMobileSidebarOpen(false);
+  }
 
   const [selectedAvatar, setSelectedAvatar] = useState(null);
   const [studentName, setStudentName] = useState("");
@@ -117,6 +133,8 @@ function App() {
     setActiveTab("Dashboard");
     setRole(null);
     setSelectedAvatar(null);
+    setIsMobileSidebarOpen(false);
+    setIsSidebarCollapsed(false);
   }
 
   // Fetch the user's role
@@ -257,7 +275,7 @@ function App() {
     };
   }, [user]);
 
-  // Load real student dashboard information from Supabase.
+  // Load real student dashboard information from Supabase
   useEffect(() => {
     let cancelled = false;
     let dashboardChannel = null;
@@ -445,7 +463,7 @@ function App() {
 
       if (cancelled) return;
 
-      // Keep the dashboard fresh when teachers update student information.
+      // Keep the dashboard fresh when teachers update student information
       dashboardChannel = supabase
         .channel(`student-dashboard-${student.id}`)
         .on(
@@ -559,8 +577,12 @@ function App() {
   ];
 
   return (
-    <div className="app">
-
+    <div
+      className={`app
+        ${isSidebarCollapsed ? "sidebar-collapsed" : ""}
+        ${isMobileSidebarOpen ? "mobile-sidebar-open" : ""}
+      `}
+    >
       {/* Christmas decorations */}
       <div className="xmas-decorations" aria-hidden="true">
         <span className="xmas-tree xmas-tree-one">🎄</span>
@@ -572,7 +594,6 @@ function App() {
 
       {/* Sidebar */}
       <aside className="sidebar">
-
         <div className="brand">
           <div className="brand-icon">🌷</div>
 
@@ -604,7 +625,7 @@ function App() {
               className={`menu-item ${
                 activeTab === item.name ? "active" : ""
               }`}
-              onClick={() => setActiveTab(item.name)}
+              onClick={() => handleNavigation(item.name)}
             >
               <span>{item.icon}</span>
               {item.name}
@@ -630,7 +651,7 @@ function App() {
 
         <button
           className="settings-button"
-          onClick={() => setActiveTab("Settings")}
+          onClick={() => handleNavigation("Settings")}
         >
           ⚙️ Settings
         </button>
@@ -645,14 +666,35 @@ function App() {
         </button>
       </aside>
 
+      {/* Mobile sidebar backdrop */}
+      <button
+        type="button"
+        className="sidebar-backdrop"
+        aria-label="Close navigation menu"
+        onClick={() => setIsMobileSidebarOpen(false)}
+      />
+
       {/* Main content */}
       <main className="main-content">
-
         <div className="xmas-banner">
           MERRY CHRISTMAS
         </div>
 
         <header className="topbar">
+          <button
+            type="button"
+            className="sidebar-toggle"
+            onClick={handleSidebarToggle}
+            aria-label="Toggle navigation menu"
+            aria-expanded={
+              window.matchMedia("(max-width: 720px)").matches
+                ? isMobileSidebarOpen
+                : !isSidebarCollapsed
+            }
+          >
+            ☰
+          </button>
+
           <div>
             <p className="date-label">
               YOUR LITTLE CORNER OF THE INTERNET 🌸
@@ -692,7 +734,6 @@ function App() {
         {/* Student Dashboard */}
         {activeTab === "Dashboard" ? (
           <>
-
             <StudentLeaderboard
               compact
               onViewAll={() => setActiveTab("Leaderboard")}
@@ -821,7 +862,6 @@ function App() {
 
             {/* Dashboard Statistics */}
             <section className="stats-grid">
-
               <div className="stat-card pink">
                 <div className="stat-icon">🪙</div>
                 <p>My coins this month</p>
@@ -885,7 +925,6 @@ function App() {
                     : "✦ More to unlock!"}
                 </small>
               </div>
-
             </section>
 
             {/* Subjects */}
@@ -988,7 +1027,6 @@ function App() {
 
               <div className="banner-stars">✦ ✧ ✦</div>
             </section>
-
           </>
         ) : activeTab === "My Subjects" ? (
           <StudentSubjects />
@@ -1037,7 +1075,6 @@ function App() {
         <footer>
           Made with 💗 for curious minds <span>•</span> Learñova © 2026
         </footer>
-
       </main>
     </div>
   );
