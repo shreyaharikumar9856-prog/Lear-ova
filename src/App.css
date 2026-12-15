@@ -2408,109 +2408,91 @@ textarea {
 /* =========================================
    LEARNOVA — RESPONSIVE SIDEBAR & FULL WIDTH
    ========================================= */
+/* ==========================================
+   LEARNOVA — FULL WIDTH + PROPER SIDEBAR
+   ========================================== */
 
-/* Main app layout */
+/* Remove unwanted page width restrictions */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
 .app {
   display: flex;
   width: 100%;
+  max-width: none;
   min-height: 100vh;
-  position: relative;
+  margin: 0;
   overflow-x: clip;
 }
 
-/* Desktop sidebar */
+/* SIDEBAR — DESKTOP */
 .sidebar {
+  box-sizing: border-box;
+  flex: 0 0 252px;
   width: 252px;
   min-width: 252px;
-  flex-shrink: 0;
+  max-width: 252px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   transition:
+    flex-basis 0.3s ease,
     width 0.3s ease,
     min-width 0.3s ease,
     padding 0.3s ease,
-    transform 0.3s ease;
-  overflow-x: hidden;
-  z-index: 100;
+    border 0.3s ease;
 }
 
-/* Collapsed desktop sidebar */
+/* ACTUALLY HIDE THE SIDEBAR */
 .app.sidebar-collapsed .sidebar {
-  width: 76px;
-  min-width: 76px;
-  padding-left: 12px;
-  padding-right: 12px;
+  flex-basis: 0;
+  width: 0;
+  min-width: 0;
+  max-width: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-/* Hide text when sidebar is collapsed */
-.app.sidebar-collapsed .brand > div:last-child,
-.app.sidebar-collapsed .profile > div:last-child,
-.app.sidebar-collapsed .menu-heading,
-.app.sidebar-collapsed .menu-item,
-.app.sidebar-collapsed .sidebar-bottom,
-.app.sidebar-collapsed .settings-button {
-  transition: opacity 0.15s ease;
-}
-
-/* Brand */
-.app.sidebar-collapsed .brand {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.app.sidebar-collapsed .brand > div:last-child {
-  display: none;
-}
-
-/* Profile */
-.app.sidebar-collapsed .profile {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.app.sidebar-collapsed .profile > div:last-child {
-  display: none;
-}
-
-/* Navigation */
-.app.sidebar-collapsed .menu-heading,
-.app.sidebar-collapsed .sidebar-bottom,
-.app.sidebar-collapsed .settings-button {
-  display: none;
-}
-
-.app.sidebar-collapsed .sidebar nav {
-  align-items: center;
-}
-
-.app.sidebar-collapsed .menu-item {
-  justify-content: center;
-  width: 48px;
-  min-width: 48px;
-  padding: 12px 0;
-  font-size: 0;
-  gap: 0;
-}
-
-.app.sidebar-collapsed .menu-item > span:first-child {
-  font-size: 20px;
-}
-
-.app.sidebar-collapsed .menu-item .message-dot {
-  display: none;
-}
-
-/* Main content uses remaining width */
+/* MAIN CONTENT — TAKE THE ENTIRE REMAINING WIDTH */
 .main-content {
-  flex: 1;
+  box-sizing: border-box;
+  flex: 1 1 0%;
   width: 0;
   min-width: 0;
   max-width: none;
   margin: 0;
-  transition: padding 0.3s ease;
+  padding: 25px 28px;
+  overflow-x: clip;
 }
 
-/* Hamburger button */
+/* REMOVE CONSTRAINTS ON MAIN DASHBOARD WRAPPERS */
+.main-content > div,
+.main-content > section {
+  max-width: none;
+}
+
+.main-content .student-homework,
+.main-content .student-announcements,
+.main-content .student-gamification {
+  width: 100%;
+  max-width: none;
+}
+
+/* HAMBURGER */
 .sidebar-toggle {
   display: inline-flex;
   align-items: center;
@@ -2518,191 +2500,149 @@ textarea {
   flex-shrink: 0;
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.15);
-  color: inherit;
-  font-size: 23px;
+  padding: 0;
+  margin-right: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #514052;
+  font-size: 24px;
+  line-height: 1;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-  margin-right: 14px;
+  position: relative;
+  z-index: 5;
 }
 
 .sidebar-toggle:hover {
-  transform: scale(1.05);
-  background: rgba(255, 255, 255, 0.25);
+  background: #f8edf2;
 }
 
-.sidebar-toggle:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-
-/* Keep topbar items aligned */
 .topbar {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.topbar > div:first-of-type {
-  flex: 1;
+  width: 100%;
   min-width: 0;
 }
 
-/* Backdrop hidden on desktop */
+/* BACKDROP */
 .sidebar-backdrop {
   display: none;
 }
 
-/* =========================================
+/* ==========================================
    TABLET
-   ========================================= */
+   ========================================== */
 
 @media (min-width: 721px) and (max-width: 1100px) {
   .main-content {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .app.sidebar-collapsed .main-content {
-    padding-left: 28px;
-    padding-right: 28px;
+    padding: 22px 20px;
   }
 }
 
-/* =========================================
-   MOBILE SIDEBAR
-   ========================================= */
+/* ==========================================
+   MOBILE — SIDEBAR DRAWER
+   ========================================== */
 
 @media (max-width: 720px) {
   .app {
     display: block;
     width: 100%;
     min-height: 100vh;
-    overflow-x: clip;
   }
 
-  /* Slide-out sidebar */
+  /* Sidebar is completely off-screen by default */
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
+    z-index: 1002;
     width: min(290px, 85vw);
     min-width: 0;
+    max-width: none;
     height: 100dvh;
+    padding: 22px 18px;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 22px 18px;
-    background: #ffffff;
+    background: #fff;
+    border: none;
     transform: translateX(-105%);
-    transition: transform 0.3s ease;
-    z-index: 1002;
-    box-shadow: none;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
   }
 
+  /* Show the complete menu only when opened */
   .app.mobile-sidebar-open .sidebar {
     width: min(290px, 85vw);
     min-width: 0;
-    transform: translateX(0);
-    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.15);
-  }
-
-  /* Restore full sidebar content on mobile */
-  .app.sidebar-collapsed .sidebar {
-    width: min(290px, 85vw);
-    min-width: 0;
+    max-width: none;
     padding: 22px 18px;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.18);
   }
 
-  .app.sidebar-collapsed .brand {
-    justify-content: flex-start;
-  }
-
-  .app.sidebar-collapsed .brand > div:last-child,
-  .app.sidebar-collapsed .profile > div:last-child,
-  .app.sidebar-collapsed .menu-heading,
-  .app.sidebar-collapsed .sidebar-bottom,
-  .app.sidebar-collapsed .settings-button {
+  /* Restore the full menu layout */
+  .sidebar .profile {
     display: flex;
   }
 
-  .app.sidebar-collapsed .menu-heading {
+  .sidebar .menu-heading {
     display: block;
   }
 
-  .app.sidebar-collapsed .sidebar-bottom {
+  .sidebar .sidebar-bottom {
     display: block;
   }
 
-  .app.sidebar-collapsed .settings-button {
-    display: block;
+  .sidebar .settings-button {
+    display: flex;
   }
 
-  .app.sidebar-collapsed .profile {
-    justify-content: flex-start;
-  }
-
-  .app.sidebar-collapsed .sidebar nav {
-    align-items: stretch;
-  }
-
-  .app.sidebar-collapsed .menu-item {
-    width: 100%;
-    min-width: 0;
-    justify-content: flex-start;
-    padding: 10px 12px;
-    font-size: 14px;
-    gap: 10px;
-  }
-
-  .app.sidebar-collapsed .menu-item > span:first-child {
-    font-size: 30px;
-  }
-
-  .app.sidebar-collapsed .menu-item .message-dot {
-    display: inline-flex;
-  }
-
-  /* Mobile navigation layout */
   .sidebar nav {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 7px;
+    overflow: visible;
     margin-top: 17px;
     padding-bottom: 12px;
-    overflow: visible;
   }
 
-  .menu-item {
+  .sidebar .menu-item {
+    display: flex;
     width: 100%;
+    min-width: 0;
     flex-shrink: 0;
     justify-content: flex-start;
     padding: 11px 12px;
     gap: 10px;
+    font-size: 70px;
   }
 
-  /* Mobile backdrop */
+  /* Dark overlay outside the menu */
   .sidebar-backdrop {
     display: block;
     position: fixed;
     inset: 0;
+    z-index: 1001;
     width: 100%;
     height: 100%;
     padding: 0;
+    margin: 0;
     border: 0;
-    background: rgba(25, 10, 20, 0.45);
+    border-radius: 0;
+    background: rgba(20, 10, 20, 0.5);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition:
       opacity 0.3s ease,
       visibility 0.3s ease;
-    z-index: 1001;
   }
 
   .app.mobile-sidebar-open .sidebar-backdrop {
@@ -2711,51 +2651,47 @@ textarea {
     pointer-events: auto;
   }
 
-  /* Main content */
+  /* Main page fills mobile screen */
   .main-content {
+    display: block;
     width: 100%;
     max-width: none;
+    min-width: 0;
     margin: 0;
-    padding: 20px 15px;
+    padding: 18px 12px;
   }
 
-  /* Hamburger */
+  .main-content > div,
+  .main-content > section {
+    width: 100%;
+    max-width: none;
+  }
+
   .sidebar-toggle {
     width: 40px;
     height: 40px;
     margin-right: 5px;
-    flex-shrink: 0;
+    font-size: 50px;
   }
 
   .topbar {
-    align-items: flex-start;
+    width: 100%;
     gap: 8px;
-  }
-
-  .topbar > div:first-of-type {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .topbar-right {
-    flex-shrink: 0;
   }
 }
 
-/* =========================================
-   SMALL MOBILE SCREENS
-   ========================================= */
-
+/* SMALL PHONES */
 @media (max-width: 420px) {
   .main-content {
-    padding: 16px 11px;
+    padding: 14px 9px;
   }
 
   .sidebar-toggle {
-    width: 36px;
-    height: 36px;
-    font-size: 50px;
+    width: 37px;
+    height: 37px;
   }
+}
+  
 
   .topbar {
     gap: 6px;
