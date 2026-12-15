@@ -386,7 +386,7 @@ body h6 {
 
 .topbar h1,
 .xmas-banner {
-  color: #ffe2a0 !important;
+  color: #046307!important;
   font-weight: 900 !important;
 }
 
@@ -668,4 +668,212 @@ body,
 .main-content {
   position: relative;
   z-index: 3;
+}
+/* =====================================================
+   LEARNOVA — FINAL CHRISTMAS POLISH
+   Radiant Red | Small Festive Heading | Responsive
+   ===================================================== */
+
+
+/* 1. RADIANT CHRISTMAS RED BACKGROUND */
+
+html,
+body {
+  min-height: 100%;
+  background-color: #580817 !important;
+}
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(190, 38, 63, 0.65) 0%,
+      rgba(132, 17, 40, 0.45) 38%,
+      transparent 75%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(145, 20, 40, 0.45),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #420610 0%,
+      #751126 48%,
+      #4a0815 100%
+    ) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* Let the radiant body background show through */
+
+#root,
+#app {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+/* 2. REMOVE ALL LARGE CHRISTMAS TREES */
+
+.xmas-tree,
+.xmas-tree-one,
+.xmas-tree-two {
+  display: none !important;
+}
+
+
+/* 3. REMOVE OLD DECORATIONS */
+
+.xmas-snowman,
+.xmas-candles,
+.xmas-gifts {
+  display: none !important;
+}
+
+
+/* 4. MERRY CHRISTMAS — CENTRED HEADING */
+
+.xmas-banner {
+  position: relative !important;
+  display: block !important;
+
+  width: 100% !important;
+  box-sizing: border-box !important;
+
+  margin: 14px auto 20px !important;
+
+  padding: 12px clamp(45px, 9vw, 100px) !important;
+
+  color: #ffffff !important;
+
+  font-size: clamp(18px, 4vw, 34px) !important;
+  font-weight: 900 !important;
+
+  letter-spacing: clamp(1px, 0.45vw, 3px) !important;
+  line-height: 1.35 !important;
+
+  text-align: center !important;
+
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  z-index: 5 !important;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.25),
+    0 0 18px rgba(255, 210, 160, 0.2);
+}
+
+
+/* 5. SMALL TREES AND SPARKLES BESIDE HEADING */
+
+.xmas-banner::before {
+  content: "✨ 🎄";
+
+  position: absolute;
+  left: 4px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: clamp(15px, 2.8vw, 24px);
+  letter-spacing: 0;
+
+  white-space: nowrap;
+}
+
+.xmas-banner::after {
+  content: "🎄 ✨";
+
+  position: absolute;
+  right: 4px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: clamp(15px, 2.8vw, 24px);
+  letter-spacing: 0;
+
+  white-space: nowrap;
+}
+
+
+/* 6. PREVENT HEADING OVERLAP ON MOBILE */
+
+@media (max-width: 480px) {
+
+  .xmas-banner {
+    font-size: 19px !important;
+    letter-spacing: 1px !important;
+
+    padding: 12px 48px !important;
+
+    line-height: 1.5 !important;
+    margin: 12px auto 16px !important;
+  }
+
+  .xmas-banner::before,
+  .xmas-banner::after {
+    font-size: 15px;
+  }
+}
+
+
+/* 7. EXTRA SMALL PHONES */
+
+@media (max-width: 350px) {
+
+  .xmas-banner {
+    font-size: 16px !important;
+    padding-left: 39px !important;
+    padding-right: 39px !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .xmas-banner::before {
+    content: "✨🎄";
+    left: 2px;
+    font-size: 13px;
+  }
+
+  .xmas-banner::after {
+    content: "🎄✨";
+    right: 2px;
+    font-size: 13px;
+  }
+}
+
+
+/* 8. KEEP SNOWFALL BEHIND EVERYTHING */
+
+.xmas-decorations {
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.main-content {
+  position: relative;
+  z-index: 3;
+}
+
+.xmas-banner {
+  z-index: 5 !important;
+}
+
+
+/* 9. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-tree,
+  .xmas-decorations::before,
+  .xmas-decorations::after {
+    animation: none !important;
+  }
 }
