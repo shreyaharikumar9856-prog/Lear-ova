@@ -1091,3 +1091,33 @@ small {
     animation: none !important;
   }
 }
+/* =========================================
+   LEARNOVA — GOLDEN SHIMMER TYPOGRAPHY
+   ========================================= */
+
+/* Learnova brand title */
+
+.brand h2 {
+  color: #ffe6a3 !important;
+  -webkit-text-fill-color: #ffe6a3 !important;
+
+  text-shadow:
+    0 0 5px rgba(255, 238, 190, 0.7),
+    0 0 12px rgba(255, 215, 120, 0.5),
+    0 0 20px rgba(255, 255, 255, 0.2) !important;
+
+  animation: xmas-heading-glow 3s ease-in-out infinite alternate;
+}
+
+/* Welcome back message */
+
+.welcome-text {
+  color: #ffe6a3 !important;
+  -webkit-text-fill-color: #ffe6a3 !important;
+
+  text-shadow:
+    0 0 4px rgba(255, 238, 190, 0.65),
+    0 0 10px rgba(255, 215, 120, 0.4) !important;
+
+  animation: xmas-heading-glow 3s ease-in-out infinite alternate;
+}
