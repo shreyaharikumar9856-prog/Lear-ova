@@ -1,25 +1,78 @@
-/* CHRISTMAS BACKGROUND */
+/* =====================================================
+   LEARNOVA CHRISTMAS THEME
+   Burgundy | Champagne Gold | Evergreen
+   ===================================================== */
+
+
+/* BACKGROUND */
+
 body {
-  background: linear-gradient(135deg, #4b0612, #8b1025, #4b0612) !important;
+  background:
+    radial-gradient(
+      ellipse at top center,
+      #831d30 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #390811,
+      #650d1d,
+      #390811
+    ) !important;
+
+  background-attachment: fixed !important;
 }
 
-/* GOLD WELCOME HEADING */
+
+/* TOPBAR */
+
+.topbar {
+  background: rgba(48, 5, 14, 0.94) !important;
+  border-bottom: 1px solid rgba(245, 207, 101, 0.35);
+}
+
 .topbar h1 {
-  color: #f5cf65 !important;
+  color: #f5d77e !important;
   font-weight: 900 !important;
 }
 
-/* GOLD DASHBOARD BOXES */
+
+/* CHRISTMAS WELCOME HEADING */
+
+.xmas-banner {
+  color: #176b38 !important;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+
+/* GOLD DASHBOARD CARDS */
+
 .panel,
 .stat-card,
 .teacher-panel,
 .teacher-overview-stat,
 .bottom-banner {
-  background: linear-gradient(145deg, #fff0bd, #e9c56e) !important;
-  border: 1px solid #d4a52c !important;
+  background: linear-gradient(
+    145deg,
+    #fff8e8,
+    #f5e3b8,
+    #ecd39a
+  ) !important;
+
+  border: 1px solid #d8b45c !important;
+  border-radius: 16px !important;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
+
 
 /* CHRISTMAS DECORATIONS */
+
 .xmas-decorations {
   position: fixed;
   inset: 0;
@@ -28,132 +81,146 @@ body {
   overflow: hidden;
 }
 
-.xmas-decorations span {
-  position: absolute;
-  display: block;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
-}
+/* Keep dashboard content above decorations */
 
-.xmas-tree {
-  font-size: 85px;
-  animation: xmas-float 4s ease-in-out infinite;
-}
-
-.xmas-tree-one { right: 12px; bottom: 20px; }
-.xmas-tree-two { left: 12px; bottom: 20px; }
-
-.xmas-snowman {
-  font-size: 48px;
-  top: 15%;
-  right: 5%;
-}
-
-.xmas-candles {
-  font-size: 35px;
-  left: 3%;
-  top: 35%;
-}
-
-.xmas-gifts {
-  font-size: 35px;
-  right: 4%;
-  bottom: 25%;
-}
-
-/* ADDITIONAL DECORATIONS */
-.xmas-decorations::before {
-  content: "☃️   🕯️      ❄️      ☃️      🕯️     ❄️";
-  position: absolute;
-  top: 25%;
-  left: 2%;
-  right: 2%;
-  font-size: 30px;
-  line-height: 5;
-  word-spacing: 35px;
-  opacity: .9;
-}
-
-.xmas-decorations::after {
-  content: "🎁      ❄️      🕯️      ☃️      🎄";
-  position: absolute;
-  bottom: 5%;
-  left: 2%;
-  right: 2%;
-  font-size: 30px;
-  word-spacing: 35px;
-  opacity: .9;
-}
-
-@keyframes xmas-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-@media(max-width:700px) {
-  .xmas-tree { font-size: 55px; }
-  .xmas-snowman { font-size: 32px; }
-  .xmas-candles { font-size: 25px; }
-  .xmas-gifts { font-size: 25px; }
-  .xmas-decorations::before,
-  .xmas-decorations::after { font-size: 20px; }
-}
-/* GREEN CHRISTMAS HEADING */
-.xmas-banner {
-  color: #16833b !important;
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-align: center;
-}
-
-/* CHRISTMAS DECORATIONS ON BOTH OUTER SIDES */
-.xmas-decorations {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
-}
-
-/* Keep the main golden dashboard above the decorations */
 .main-content {
   position: relative;
   z-index: 3;
 }
 
-/* Large trees in the bottom corners */
-.xmas-tree-one {
+
+/* REMOVE RANDOM DECORATIVE EMOJIS */
+
+.xmas-decorations::before,
+.xmas-decorations::after {
+  content: none !important;
+}
+
+
+/* LARGE CHRISTMAS TREES */
+
+.xmas-tree {
   position: fixed;
-  right: 12px;
-  bottom: 12px;
-  font-size: 100px;
+  bottom: 8px;
+  font-size: 125px;
+  line-height: 1;
+  opacity: 0.98;
+
+  filter:
+    drop-shadow(0 5px 8px rgba(0, 0, 0, 0.3));
+
+  animation: xmas-float 5s ease-in-out infinite;
+}
+
+.xmas-tree-one {
+  right: 8px;
 }
 
 .xmas-tree-two {
-  position: fixed;
-  left: 12px;
-  bottom: 12px;
-  font-size: 100px;
+  left: 8px;
+  animation-delay: 1.5s;
 }
 
-/* Decorations on both sides */
+
+/* SUBTLE FESTIVE DETAILS */
+
 .xmas-snowman {
   position: fixed;
-  right: 15px;
-  top: 25%;
-  font-size: 45px;
+  right: 24px;
+  top: 24%;
+  font-size: 34px;
+  opacity: 0.85;
 }
 
 .xmas-candles {
   position: fixed;
-  left: 15px;
-  top: 35%;
-  font-size: 35px;
+  left: 24px;
+  top: 32%;
+  font-size: 30px;
+  opacity: 0.85;
 }
 
 .xmas-gifts {
   position: fixed;
-  right: 15px;
-  bottom: 30%;
-  font-size: 35px;
+  right: 24px;
+  bottom: 27%;
+  font-size: 30px;
+  opacity: 0.85;
+}
+
+
+/* TREE ANIMATION */
+
+@keyframes xmas-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+
+  .xmas-tree {
+    font-size: 76px;
+    bottom: 5px;
+  }
+
+  .xmas-tree-one {
+    right: 3px;
+  }
+
+  .xmas-tree-two {
+    left: 3px;
+  }
+
+  .xmas-snowman {
+    font-size: 24px;
+    right: 8px;
+  }
+
+  .xmas-candles {
+    font-size: 22px;
+    left: 8px;
+  }
+
+  .xmas-gifts {
+    font-size: 22px;
+    right: 8px;
+  }
+
+  .xmas-banner {
+    font-size: 21px;
+    letter-spacing: 1px;
+  }
+}
+
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .xmas-tree {
+    font-size: 58px;
+  }
+
+  .xmas-snowman,
+  .xmas-candles,
+  .xmas-gifts {
+    font-size: 19px;
+  }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-tree {
+    animation: none !important;
+  }
 }
