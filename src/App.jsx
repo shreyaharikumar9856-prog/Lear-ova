@@ -562,7 +562,7 @@ function App() {
 /* ===== LEARNOVA DEEP RED CHRISTMAS LOOK ===== */
 
 html
-body,
+body
 #root {
   background: #5b0715 !important;
 }
@@ -573,7 +573,7 @@ body {
     linear-gradient(145deg, #4b0612, #760d20 60%, #3b0711) !important;
 }
 
-.app,
+.app
 .teacher-app-shell {
   background: linear-gradient(
     135deg,
