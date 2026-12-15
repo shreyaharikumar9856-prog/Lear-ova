@@ -555,8 +555,19 @@ function App() {
     { icon: "💌", name: "Messages" },
   ];
 
-  return (
+return (
     <div className="app">
+
+      {/* Christmas decorations */}
+      <div className="xmas-decorations" aria-hidden="true">
+        <span className="xmas-tree xmas-tree-one">🎄</span>
+        <span className="xmas-tree xmas-tree-two">🎄</span>
+        <span className="xmas-snowman">☃️</span>
+        <span className="xmas-candles">🕯️ 🕯️</span>
+        <span className="xmas-gifts">🎁 🎁</span>
+      </div>
+
+      <aside className="sidebar">
       
       <
 /* ===== LEARNOVA DEEP RED CHRISTMAS LOOK ===== */
@@ -756,7 +767,12 @@ aside className="sidebar">
         </button>
       </aside>
 
-      <main className="main-content">
+<main className="main-content">
+
+        <div className="xmas-banner">
+          MERRY CHRISTMAS
+        </div>
+
         <header className="topbar">
           <div>
             <p className="date-label">
@@ -1132,4 +1148,109 @@ aside className="sidebar">
   );
 }
 
-export default App;
+/* GOLD SIDEBAR */
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #f8e5ad,
+    #e9c56e,
+    #f5dda0
+  ) !important;
+}
+
+/* PURPLE LEARNOVA NAME */
+.brand h2 {
+  color: #7137a8 !important;
+  font-weight: 900 !important;
+}
+
+/* MERRY CHRISTMAS HEADING */
+.xmas-banner {
+  color: #d4a52c;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 14px 8px;
+  position: relative;
+  z-index: 5;
+}
+
+/* CHRISTMAS DECORATIONS */
+.xmas-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-tree,
+.xmas-snowman,
+.xmas-candles,
+.xmas-gifts {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+}
+
+.xmas-tree {
+  font-size: clamp(65px, 9vw, 110px);
+  animation: xmas-float 4s ease-in-out infinite;
+}
+
+.xmas-tree-one {
+  right: 12px;
+  bottom: 20px;
+}
+
+.xmas-tree-two {
+  left: 12px;
+  bottom: 20px;
+  font-size: 75px;
+}
+
+.xmas-snowman {
+  right: 25px;
+  top: 130px;
+  font-size: 65px;
+}
+
+.xmas-candles {
+  left: 22px;
+  top: 48%;
+  font-size: 38px;
+}
+
+.xmas-gifts {
+  right: 28px;
+  bottom: 155px;
+  font-size: 38px;
+}
+
+@keyframes xmas-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (max-width: 700px) {
+  .xmas-banner {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .xmas-tree-two,
+  .xmas-candles {
+    display: none;
+  }
+
+  .xmas-snowman {
+    right: 5px;
+    top: 100px;
+    font-size: 42px;
+  }
+};
