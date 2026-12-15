@@ -958,45 +958,46 @@ h3 {
 
 
 /* 4. MERRY CHRISTMAS — LUXURY SHINY EFFECT */
+/* 4. MERRY CHRISTMAS — VISIBLE GOLD SHIMMER */
 
 .xmas-banner {
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif !important;
+  display: block !important;
+  width: 100%;
+  text-align: center !important;
 
-  font-size: clamp(20px, 4vw, 36px) !important;
-
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(30px, 5vw, 48px) !important;
   font-weight: 900 !important;
-  letter-spacing: 3px !important;
+  letter-spacing: 2px !important;
+  line-height: 1.4 !important;
 
-  background: linear-gradient(
-    110deg,
-    #ffffff 0%,
-    #ffe2a0 20%,
-    #fff8dc 38%,
-    #e9b94d 50%,
-    #fff4c4 65%,
-    #ffffff 80%,
-    #f3d17d 100%
-  ) !important;
-
-  background-size: 250% auto !important;
-
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-
-  animation: xmas-shimmer 5s linear infinite;
+  color: #ffe6a3 !important;
+  -webkit-text-fill-color: #ffe6a3 !important;
 
   text-shadow:
-    0 0 12px rgba(255, 222, 150, 0.18) !important;
+    0 0 5px rgba(255, 238, 190, 0.8),
+    0 0 14px rgba(255, 215, 120, 0.55),
+    0 0 25px rgba(255, 255, 255, 0.2) !important;
 
-  line-height: 1.5 !important;
+  animation: xmas-heading-glow 3s ease-in-out infinite alternate;
 }
 
+/* Gentle golden glow */
+
+@keyframes xmas-heading-glow {
+  from {
+    text-shadow:
+      0 0 5px rgba(255, 238, 190, 0.6),
+      0 0 12px rgba(255, 215, 120, 0.35);
+  }
+
+  to {
+    text-shadow:
+      0 0 9px rgba(255, 255, 255, 0.9),
+      0 0 20px rgba(255, 215, 120, 0.8),
+      0 0 30px rgba(255, 235, 180, 0.4);
+  }
+}
 
 /* 5. SHIMMER ANIMATION */
 
@@ -1073,7 +1074,7 @@ small {
   }
 
   .xmas-banner {
-    font-size: 20px !important;
+    font-size: 70px !important;
     letter-spacing: 1px !important;
   }
 
