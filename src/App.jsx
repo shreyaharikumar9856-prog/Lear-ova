@@ -557,7 +557,133 @@ function App() {
 
   return (
     <div className="app">
-      <aside className="sidebar">
+      
+      <
+/* ===== LEARNOVA DEEP RED CHRISTMAS LOOK ===== */
+
+html,
+body,
+#root {
+  background: #5b0715 !important;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at top, #941b30 0%, transparent 55%),
+    linear-gradient(145deg, #4b0612, #760d20 60%, #3b0711) !important;
+}
+
+.app,
+.teacher-app-shell {
+  background: linear-gradient(
+    135deg,
+    #650b1b,
+    #86172a 55%,
+    #4d0815
+  ) !important;
+}
+
+/* Keep cards bright and readable */
+.panel,
+.stat-card,
+.teacher-panel,
+.teacher-overview-stat {
+  background: #fff !important;
+}
+
+/* Deep red Christmas hero */
+.hero-card {
+  background: linear-gradient(
+    115deg,
+    #8b1025,
+    #bd2638,
+    #650b1b
+  ) !important;
+}
+
+/* Christmas decorations */
+.xmas-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-tree,
+.xmas-snowman,
+.xmas-candles,
+.xmas-gifts {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .25));
+}
+
+.xmas-tree {
+  font-size: clamp(65px, 9vw, 125px);
+  animation: xmas-float 4s ease-in-out infinite;
+}
+
+.xmas-tree-one {
+  right: 12px;
+  bottom: 20px;
+}
+
+.xmas-tree-two {
+  left: 12px;
+  bottom: 20px;
+  font-size: clamp(50px, 7vw, 90px);
+  animation-delay: 1s;
+}
+
+.xmas-snowman {
+  right: 25px;
+  top: 130px;
+  font-size: 65px;
+}
+
+.xmas-candles {
+  left: 22px;
+  top: 48%;
+  font-size: 38px;
+}
+
+.xmas-gifts {
+  right: 28px;
+  bottom: 155px;
+  font-size: 38px;
+}
+
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* Mobile spacing */
+@media (max-width: 700px) {
+  .xmas-tree-one {
+    right: 2px;
+    bottom: 5px;
+  }
+
+  .xmas-tree-two,
+  .xmas-candles {
+    display: none;
+  }
+
+  .xmas-snowman {
+    top: 100px;
+    right: 5px;
+    font-size: 42px;
+  }
+
+  .xmas-gifts {
+    right: 5px;
+    bottom: 100px;
+    font-size: 27px;
+  }
+}
+aside className="sidebar">
         <div className="brand">
           <div className="brand-icon">🌷</div>
 
