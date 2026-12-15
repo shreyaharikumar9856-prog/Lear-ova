@@ -3,13 +3,13 @@ import { supabase } from "./supabaseClient";
 import Auth from "./Auth";
 import TeacherDashboard from "./TeacherDashboard";
 import StudentHomework from "./StudentHomework";
-import StudentGamification from "./StudentGamification"; 
+import StudentGamification from "./StudentGamification";
 import StudentTimetable from "./StudentTimetable";
 import StudentSubjects from "./StudentSubjects";
 import StudentAnnouncements from "./StudentAnnouncements";
 import StudentTests from "./StudentTests";
 import StudentLeaderboard from "./StudentLeaderboard";
-import MysteryUnlock from "./MysteryUnlock"; 
+import MysteryUnlock from "./MysteryUnlock";
 import "./App.css";
 import "./ChristmasTheme.css";
 
@@ -32,6 +32,7 @@ function getSubjectIcon(subject) {
   if (subject?.subject_icon) return subject.subject_icon;
 
   const name = (subject?.subject_name || "").toLowerCase();
+
   if (name.includes("math")) return "📐";
   if (name.includes("science")) return "🔬";
   if (name.includes("english")) return "📚";
@@ -42,6 +43,7 @@ function getSubjectIcon(subject) {
   if (name.includes("social")) return "🌍";
   if (name.includes("hindi")) return "📖";
   if (name === "it" || name.includes("information technology")) return "💻";
+
   return "📘";
 }
 
@@ -306,6 +308,7 @@ function App() {
             profile: studentError?.message || "Student profile not found.",
           },
         });
+
         return;
       }
 
@@ -555,7 +558,7 @@ function App() {
     { icon: "💌", name: "Messages" },
   ];
 
-return (
+  return (
     <div className="app">
 
       {/* Christmas decorations */}
@@ -567,11 +570,9 @@ return (
         <span className="xmas-gifts">🎁 🎁</span>
       </div>
 
+      {/* Sidebar */}
       <aside className="sidebar">
-      
-      
 
-aside className="sidebar">
         <div className="brand">
           <div className="brand-icon">🌷</div>
 
@@ -644,7 +645,8 @@ aside className="sidebar">
         </button>
       </aside>
 
-<main className="main-content">
+      {/* Main content */}
+      <main className="main-content">
 
         <div className="xmas-banner">
           MERRY CHRISTMAS
@@ -690,11 +692,13 @@ aside className="sidebar">
         {/* Student Dashboard */}
         {activeTab === "Dashboard" ? (
           <>
+
             <StudentLeaderboard
               compact
               onViewAll={() => setActiveTab("Leaderboard")}
             />
 
+            {/* Today's Timetable */}
             <section className="panel tasks-panel dashboard-timetable-panel">
               <div className="panel-heading">
                 <div>
@@ -756,7 +760,7 @@ aside className="sidebar">
               </button>
             </section>
 
-            {/* RESTORED ORIGINAL LEARNING BANNER */}
+            {/* Learning Banner */}
             <section className="hero-card">
               <div className="hero-text">
                 <span className="tiny-tag">
@@ -795,7 +799,13 @@ aside className="sidebar">
                     className="hero-character-image"
                   />
                 ) : (
-                  <div className="hero-bear" role="img" aria-label="Santa Claus">🎅</div>
+                  <div
+                    className="hero-bear"
+                    role="img"
+                    aria-label="Santa Claus"
+                  >
+                    🎅
+                  </div>
                 )}
 
                 <div className="floating-star">⭐</div>
@@ -809,7 +819,9 @@ aside className="sidebar">
               <div className="hero-decoration decoration-two"></div>
             </section>
 
+            {/* Dashboard Statistics */}
             <section className="stats-grid">
+
               <div className="stat-card pink">
                 <div className="stat-icon">🪙</div>
                 <p>My coins this month</p>
@@ -873,8 +885,10 @@ aside className="sidebar">
                     : "✦ More to unlock!"}
                 </small>
               </div>
+
             </section>
 
+            {/* Subjects */}
             <section className="panel subjects-panel dashboard-subjects-panel">
               <div className="panel-heading">
                 <div>
@@ -917,6 +931,7 @@ aside className="sidebar">
               </div>
             </section>
 
+            {/* Announcements */}
             <section className="panel dashboard-announcements">
               <div className="panel-heading">
                 <div>
@@ -959,6 +974,7 @@ aside className="sidebar">
               )}
             </section>
 
+            {/* Bottom Reminder */}
             <section className="bottom-banner">
               <div className="banner-emoji">🌈</div>
 
@@ -972,6 +988,7 @@ aside className="sidebar">
 
               <div className="banner-stars">✦ ✧ ✦</div>
             </section>
+
           </>
         ) : activeTab === "My Subjects" ? (
           <StudentSubjects />
@@ -1020,114 +1037,10 @@ aside className="sidebar">
         <footer>
           Made with 💗 for curious minds <span>•</span> Learñova © 2026
         </footer>
+
       </main>
     </div>
   );
 }
 
-/* GOLD SIDEBAR */
-.sidebar {
-  background: linear-gradient(
-    180deg,
-    #f8e5ad,
-    #e9c56e,
-    #f5dda0
-  ) !important;
-}
-
-/* PURPLE LEARNOVA NAME */
-.brand h2 {
-  color: #7137a8 !important;
-  font-weight: 900 !important;
-}
-
-/* MERRY CHRISTMAS HEADING */
-.xmas-banner {
-  color: #d4a52c;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-align: center;
-  padding: 14px 8px;
-  position: relative;
-  z-index: 5;
-}
-
-/* CHRISTMAS DECORATIONS */
-.xmas-decorations {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.xmas-tree,
-.xmas-snowman,
-.xmas-candles,
-.xmas-gifts {
-  position: absolute;
-  display: block;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
-}
-
-.xmas-tree {
-  font-size: clamp(65px, 9vw, 110px);
-  animation: xmas-float 4s ease-in-out infinite;
-}
-
-.xmas-tree-one {
-  right: 12px;
-  bottom: 20px;
-}
-
-.xmas-tree-two {
-  left: 12px;
-  bottom: 20px;
-  font-size: 75px;
-}
-
-.xmas-snowman {
-  right: 25px;
-  top: 130px;
-  font-size: 65px;
-}
-
-.xmas-candles {
-  left: 22px;
-  top: 48%;
-  font-size: 38px;
-}
-
-.xmas-gifts {
-  right: 28px;
-  bottom: 155px;
-  font-size: 38px;
-}
-
-@keyframes xmas-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-@media (max-width: 700px) {
-  .xmas-banner {
-    font-size: 17px;
-    letter-spacing: 1px;
-  }
-
-  .xmas-tree-two,
-  .xmas-candles {
-    display: none;
-  }
-
-  .xmas-snowman {
-    right: 5px;
-    top: 100px;
-    font-size: 42px;
-  }
-};
+export default App;
